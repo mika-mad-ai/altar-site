@@ -1,0 +1,236 @@
+[
+ {
+  "name": "Regale",
+  "kind": "Clinic",
+  "area": "Business Bay",
+  "map": "https://maps.app.goo.gl/UTSqUSmamQeuo1xv6?g_st=ic"
+ },
+ {
+  "name": "Bioscalar",
+  "kind": "Clinic",
+  "area": "Jumeirah",
+  "map": "https://maps.app.goo.gl/BMuf51oHCToFLN9E6?g_st=ic"
+ },
+ {
+  "name": "Khiva",
+  "kind": "Restaurant",
+  "area": "Bluewaters",
+  "map": "https://maps.app.goo.gl/JhmC7Jot4LBWWvhX9?g_st=ic"
+ },
+ {
+  "name": "Besar",
+  "kind": "Restaurant",
+  "area": "Bluewaters",
+  "map": "https://maps.app.goo.gl/XRYSgUchSgN1ruzM8?g_st=ic"
+ },
+ {
+  "name": "Layali Marina Lounge",
+  "kind": "Restaurant",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/gTvwFiBAH96sQZ277"
+ },
+ {
+  "name": "Reef & Beef",
+  "kind": "Restaurant",
+  "area": "Downtown",
+  "map": "https://maps.app.goo.gl/ouFo156EwEQV2tHu7?g_st=ic"
+ },
+ {
+  "name": "Offline Beauty Salon",
+  "kind": "Beauty Salon",
+  "area": "Al Barari",
+  "map": "https://maps.app.goo.gl/RJ87fS4mCG3XhaWX8?g_st=ic"
+ },
+ {
+  "name": "Cabana Beach Club",
+  "kind": "Restaurant",
+  "area": "Palm Jumeirah",
+  "map": "https://maps.app.goo.gl/h4HnE37QdCtXSvtu6?g_st=ic"
+ },
+ {
+  "name": "Shines Beauty Salon",
+  "kind": "Beauty Salon",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/sueHKzMEty1VKnUy5?g_st=ipc"
+ },
+ {
+  "name": "Epilate Me Clinic",
+  "kind": "Clinic",
+  "area": "JLT",
+  "map": "https://maps.app.goo.gl/NTSvRJ2W2tziTKKX7?g_st=ic"
+ },
+ {
+  "name": "Kings Rental",
+  "kind": "Rental",
+  "area": "Al Quoz",
+  "map": "https://maps.app.goo.gl/aK3nF5AHsfunCYEx7?g_st=ic"
+ },
+ {
+  "name": "Levita Ballet Studio",
+  "kind": "Dance Studio",
+  "area": "Motor City",
+  "map": "https://maps.app.goo.gl/zMju48cdKo5XBmM19?g_st=ic"
+ },
+ {
+  "name": "NL Star",
+  "kind": "Shop",
+  "area": "JBR",
+  "map": "https://maps.app.goo.gl/RDGebu6Fh1G9TaHt8"
+ },
+ {
+  "name": "Epilate Me Clinic",
+  "kind": "Clinic",
+  "area": "Business Bay",
+  "map": "https://maps.app.goo.gl/SAbVbmPgNFc2tGiG8?g_st=ic"
+ },
+ {
+  "name": "Next Level Child School",
+  "kind": "Education",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/SAbVbmPgNFc2tGiG8?g_st=ic"
+ },
+ {
+  "name": "Modern Clinic",
+  "kind": "Clinic",
+  "area": "DIFC",
+  "map": "https://maps.app.goo.gl/oJu4QxhbpyfBHsAC7?g_st=ipc"
+ },
+ {
+  "name": "ART Pilates",
+  "kind": "Fitness",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/oJu4QxhbpyfBHsAC7?g_st=ipc"
+ },
+ {
+  "name": "Hookah Market",
+  "kind": "Shop",
+  "area": "Business Bay",
+  "map": "https://maps.app.goo.gl/MuRzj4x1cHuagRUs5?g_st=ic"
+ },
+ {
+  "name": "Sugar Beauty Salon",
+  "kind": "Beauty Salon",
+  "area": "Business Bay",
+  "map": "https://maps.app.goo.gl/DfTj2FmJnTEbd7nD7?g_st=ipc"
+ },
+ {
+  "name": "Sugar Beauty Salon",
+  "kind": "Beauty Salon",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/SDewTaE1CwjvpnTb9?g_st=ipc"
+ },
+ {
+  "name": "Dentoderm",
+  "kind": "Clinic",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/7hK4J1Eb4f2xknaq8"
+ },
+ {
+  "name": "Liks Nail",
+  "kind": "Beauty Salon",
+  "area": "Business Bay",
+  "map": "https://maps.app.goo.gl/Cg3KAW5VBpWqZ1JY8"
+ },
+ {
+  "name": "Skin Love",
+  "kind": "Beauty Salon",
+  "area": "Barsha Heights",
+  "map": "https://maps.app.goo.gl/qJPuDm4LQXG3uh679"
+ },
+ {
+  "name": "Kaluga Hair",
+  "kind": "Shop",
+  "area": "Jumeirah",
+  "map": "https://maps.app.goo.gl/AxjiXZHwPy3Yj4X97"
+ },
+ {
+  "name": "Symmetry Center",
+  "kind": "Clinic",
+  "area": "Umm Al Sheif",
+  "map": "https://maps.app.goo.gl/9UHxXy8n9T9LWBjv9?g_st=ipc"
+ },
+ {
+  "name": "VOLNA Beauty Salon",
+  "kind": "Beauty Salon",
+  "area": "Al Safa",
+  "map": "https://maps.app.goo.gl/9UHxXy8n9T9LWBjv9?g_st=ipc"
+ },
+ {
+  "name": "Action in Motion",
+  "kind": "Fitness",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/VettWE9ppaifD4f86?g_st=ic"
+ },
+ {
+  "name": "Al Royall",
+  "kind": "Restaurant",
+  "area": "Marina",
+  "map": "https://www.google.com/maps/place/Al+Royall,+(ASTANA)/@25.0812307,55.1260872,15z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6b48da7af697:0xa950df51b35db5ff!8m2!3d25.0812124!4d55.1445412!16s%2Fg%2F11vhrqd94l!5m1!1e2!18m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D"
+ },
+ {
+  "name": "Monkeyhub Cafe",
+  "kind": "Restaurant",
+  "area": "Al Quoz",
+  "map": "https://www.google.com/maps/place/Al+Royall,+(ASTANA)/@25.0812307,55.1260872,15z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6b48da7af697:0xa950df51b35db5ff!8m2!3d25.0812124!4d55.1445412!16s%2Fg%2F11vhrqd94l!5m1!1e2!18m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D"
+ },
+ {
+  "name": "Ella Transfer",
+  "kind": "Rental",
+  "area": "Al Quoz",
+  "map": "https://www.google.com/maps/place/Ella+Transfer/@25.1280465,55.2161952,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6b0077542a99:0xceb4b18ee7e4706!8m2!3d25.1280465!4d55.2161952!16s%2Fg%2F11w3k7dxj2?entry=ttu&amp;g_ep=EgoyMDI2MDExMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D"
+ },
+ {
+  "name": "You Kang Medical Clinic",
+  "kind": "Clinic",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/9HNVusjpyKNYckF76?g_st=ic"
+ },
+ {
+  "name": "Qilin China House",
+  "kind": "Restaurant",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/n87VpiRSePsDLuDH6?g_st=ic"
+ },
+ {
+  "name": "Naturopathy Touch",
+  "kind": "Beauty Training Center",
+  "area": "JLT",
+  "map": "https://maps.app.goo.gl/PvMVhnrtTKWHqRA77?g_st=ic"
+ },
+ {
+  "name": "Wagyu Sushi Restaurant",
+  "kind": "Restaurant",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/7rnx4tL4PpKQGhRj6?g_st=ic"
+ },
+ {
+  "name": "Hide Clinic",
+  "kind": "Clinic",
+  "area": "Marina",
+  "map": "https://maps.app.goo.gl/4fNz8AE1dWtxvUyw6?g_st=ic"
+ },
+ {
+  "name": "Terra Italia",
+  "kind": "Restaurant",
+  "area": "Jumeirah",
+  "map": "https://maps.app.goo.gl/qphdg52LWh7xWTzL9?g_st=ic"
+ },
+ {
+  "name": "Villa 8 Salon & Spa",
+  "kind": "Spa",
+  "area": "Jumeirah",
+  "map": "https://maps.app.goo.gl/vnUHcT9SvhxQ5CdP9"
+ },
+ {
+  "name": "HOTWORX",
+  "kind": "Fitness",
+  "area": "Bluewaters",
+  "map": "https://maps.app.goo.gl/LWpxMaeSmeJEwePX6?g_st=ic"
+ },
+ {
+  "name": "The Hound",
+  "kind": "Gents Salon",
+  "area": "Sobha Hartland",
+  "map": "https://maps.app.goo.gl/usGpZj4LmFhz2h8w5?g_st=ic"
+ }
+]
