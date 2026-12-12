@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Atlantis: A Tale of Two Resorts — ALTĀR</title>
 <meta name="description" content="Atlantis resorts on Palm Jumeirah can be viewed as case studies in how Dubai turns architectural vision into economic momentum.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Atlantis: A Tale of Two Resorts — ALTĀR">
 <meta property="og:description" content="Atlantis resorts on Palm Jumeirah can be viewed as case studies in how Dubai turns architectural vision into economic momentum.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:279">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a></div>
-    <h1 class="story__title">Atlantis: A Tale of Two Resorts</h1>
-    <p class="story__excerpt">Atlantis resorts on Palm Jumeirah can be viewed as case studies in how Dubai turns architectural vision into economic momentum.</p>
-    <div class="story__meta">
-      <time datetime="2025-11-08">8 Nov 2025</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/atlantis-a-tale-of-two-resorts-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts.webp 1600w" sizes="100vw" width="1600" height="899" alt="Atlantis: A Tale of Two Resorts" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=business">Business</a>
+      <h1 class="art-hero__title" data-lines>Atlantis: A Tale of Two Resorts</h1>
+      <p class="lead">Atlantis resorts on Palm Jumeirah can be viewed as case studies in how Dubai turns architectural vision into economic momentum.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2025-11-08">8 November 2025</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/atlantis-a-tale-of-two-resorts-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="899" alt="Atlantis: A Tale of Two Resorts" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">The two Atlantis resorts on Palm Jumeirah can be viewed as both landmarks and case studies in how Dubai turns architectural vision into economic momentum — myth into brand power, spectacle into sustained business performance.</p><p>Atlantis, The Palm opened in 2008 as an announcement none can ignore. A property of over 1,500 rooms, with a 17-hectare waterpark and one of the largest open-air marine habitats in the world, it set a new benchmark for destination hospitality in the Middle East. Its scale was considered a gamble at the time, coming just before the global financial crisis. Yet the resort quickly established itself as a self-contained tourism economy. Aquaventure became an attraction in its own right. Signature dining concepts, from Nobu to Bread Street Kitchen, turned the property into a culinary address. The resort consistently achieved some of the highest occupancy rates in the region, with revenues diversified across accommodation, experiences and F&amp;B, reducing reliance on traditional room yield.</p><figure><img src="../img/atlantis-a-tale-of-two-resorts-1-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-1-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-1.webp 1419w" sizes="(min-width: 60rem) 56rem, 100vw" width="1419" height="798" alt="Atlantis: A Tale of Two Resorts, photo 1" loading="lazy" decoding="async"></figure><p>Atlantis The Royal, opened in 2023, represents the next evolution of that strategy. Where Atlantis, The Palm is built on family-scale spectacle, The Royal positions itself in the realm of ultra-luxury lifestyle hospitality. Within its first year, it reported average daily rate at the highest tier of the global market — meaning pricing alongside The Beverly Hills Hotel, The Ritz-Carlton Kyoto, Aman NYC, etc.</p><p>A vertical resort of cantilevered and stacked blocks, it treats architecture as identity. The Sky Pool, suspended high above the Gulf, is not just a design statement — it is a business one, creating demand for exclusivity and social currency. Before the hotel even welcomed its first guests, the Atlantis The Royal Residences had already proven the concept’s commercial viability: the project broke records with the $112 million penthouse sale, placing Atlantis firmly in the global luxury real estate arena.</p><p>The business logic behind the two properties is complementary. Atlantis, The Palm captures scale: families, international tourists, large-group travel, experience-driven spending, resort energy. No wonder it maintains average occupancy rates among the highest in the region, frequently 85–95% in peak months. Atlantis The Royal captures refinement: high-net-worth guests, privacy, culinary prestige, design-led luxury, and brand alignment with global cultural figures. One drives volume; the other drives margin. One is emotion-forward; the other, aspiration-forward. Together, they broaden the spectrum of who Dubai speaks to — and how.</p><figure><img src="../img/atlantis-a-tale-of-two-resorts-2-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-2-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="900" alt="Atlantis: A Tale of Two Resorts, photo 2" loading="lazy" decoding="async"></figure><p>Architecturally, the contrast tells the same story. Atlantis, The Palm uses grandeur, symmetry and thematic immersion — a resort that feels like a world unto itself. Atlantis The Royal breaks the volume into sculptural fragments, giving intimacy to scale and positioning luxury as something lighter, more curated, more modern. One represents Dubai’s early era of building icons; the other, Dubai’s current era of refining them.</p><p>As symbols, the two Atlantics stand for two phases of Dubai’s evolution. The Palm shows ambition: the willingness to dream publicly and build at scale. The Royal shows maturity: confidence, restraint, design depth, and the ability to play at the highest tier of global hospitality without shouting.</p><figure><img src="../img/atlantis-a-tale-of-two-resorts-3-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-3-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-3.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="1067" alt="Atlantis: A Tale of Two Resorts, photo 3" loading="lazy" decoding="async"></figure><p>For travelers, the distinction is clear. Atlantis, The Palm is about energy, spectacle, shared moments, children laughing in water, sky-blue days with no itinerary needed. Atlantis The Royal is about focus, texture, mood, glass reflections at sunset, and the quiet luxury of being removed from the world while overlooking it.</p><p>For the city, both are proof: Dubai doesn’t just build destinations — it builds global signals. Signals of confidence. Signals of capability. Signals that leisure, hospitality and culture are not side stories here, but central to identity. And in the end, both Atlantics remain what Dubai does best — places where experience becomes memory, and memory becomes desire to return.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in Business</a>
-    <a class="btn btn--violet" href="../stories/abu-dhabi-a-city-that-builds-the-future.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">The two Atlantis resorts on Palm Jumeirah can be viewed as both landmarks and case studies in how Dubai turns architectural vision into economic momentum — myth into brand power, spectacle into sustained business performance.</p><p>Atlantis, The Palm opened in 2008 as an announcement none can ignore. A property of over 1,500 rooms, with a 17-hectare waterpark and one of the largest open-air marine habitats in the world, it set a new benchmark for destination hospitality in the Middle East. Its scale was considered a gamble at the time, coming just before the global financial crisis. Yet the resort quickly established itself as a self-contained tourism economy. Aquaventure became an attraction in its own right. Signature dining concepts, from Nobu to Bread Street Kitchen, turned the property into a culinary address. The resort consistently achieved some of the highest occupancy rates in the region, with revenues diversified across accommodation, experiences and F&amp;B, reducing reliance on traditional room yield.</p><figure data-reveal-img><img src="../img/atlantis-a-tale-of-two-resorts-1-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-1-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-1.webp 1419w" sizes="(min-width: 64rem) 62rem, 100vw" width="1419" height="798" alt="Atlantis: A Tale of Two Resorts, photo 1" loading="lazy" decoding="async"></figure><p>Atlantis The Royal, opened in 2023, represents the next evolution of that strategy. Where Atlantis, The Palm is built on family-scale spectacle, The Royal positions itself in the realm of ultra-luxury lifestyle hospitality. Within its first year, it reported average daily rate at the highest tier of the global market — meaning pricing alongside The Beverly Hills Hotel, The Ritz-Carlton Kyoto, Aman NYC, etc.</p><p>A vertical resort of cantilevered and stacked blocks, it treats architecture as identity. The Sky Pool, suspended high above the Gulf, is not just a design statement — it is a business one, creating demand for exclusivity and social currency. Before the hotel even welcomed its first guests, the Atlantis The Royal Residences had already proven the concept’s commercial viability: the project broke records with the $112 million penthouse sale, placing Atlantis firmly in the global luxury real estate arena.</p><p>The business logic behind the two properties is complementary. Atlantis, The Palm captures scale: families, international tourists, large-group travel, experience-driven spending, resort energy. No wonder it maintains average occupancy rates among the highest in the region, frequently 85–95% in peak months. Atlantis The Royal captures refinement: high-net-worth guests, privacy, culinary prestige, design-led luxury, and brand alignment with global cultural figures. One drives volume; the other drives margin. One is emotion-forward; the other, aspiration-forward. Together, they broaden the spectrum of who Dubai speaks to — and how.</p><figure data-reveal-img><img src="../img/atlantis-a-tale-of-two-resorts-2-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-2-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="900" alt="Atlantis: A Tale of Two Resorts, photo 2" loading="lazy" decoding="async"></figure><p>Architecturally, the contrast tells the same story. Atlantis, The Palm uses grandeur, symmetry and thematic immersion — a resort that feels like a world unto itself. Atlantis The Royal breaks the volume into sculptural fragments, giving intimacy to scale and positioning luxury as something lighter, more curated, more modern. One represents Dubai’s early era of building icons; the other, Dubai’s current era of refining them.</p><p>As symbols, the two Atlantics stand for two phases of Dubai’s evolution. The Palm shows ambition: the willingness to dream publicly and build at scale. The Royal shows maturity: confidence, restraint, design depth, and the ability to play at the highest tier of global hospitality without shouting.</p><figure data-reveal-img><img src="../img/atlantis-a-tale-of-two-resorts-3-s.webp" srcset="../img/atlantis-a-tale-of-two-resorts-3-s.webp 720w, ../img/atlantis-a-tale-of-two-resorts-3.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="1067" alt="Atlantis: A Tale of Two Resorts, photo 3" loading="lazy" decoding="async"></figure><p>For travelers, the distinction is clear. Atlantis, The Palm is about energy, spectacle, shared moments, children laughing in water, sky-blue days with no itinerary needed. Atlantis The Royal is about focus, texture, mood, glass reflections at sunset, and the quiet luxury of being removed from the world while overlooking it.</p><p>For the city, both are proof: Dubai doesn’t just build destinations — it builds global signals. Signals of confidence. Signals of capability. Signals that leisure, hospitality and culture are not side stories here, but central to identity. And in the end, both Atlantics remain what Dubai does best — places where experience becomes memory, and memory becomes desire to return.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in Business</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/air-arabia-how-sharjah-democratized-the-skies-s.webp" srcset="../img/air-arabia-how-sharjah-democratized-the-skies-s.webp 720w, ../img/air-arabia-how-sharjah-democratized-the-skies.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:279">Business</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/air-arabia-how-sharjah-democratized-the-skies.html">Air Arabia: How Sharjah Democratized the Skies</a></h3>
-    <p class="card__text">An airline that made flying cheaper and simpler in a region where air travel had often been associated with premium service.</p>
-    <p class="card__meta">15 Jun 2026 · 3 min read</p>
+<a class="next" href="../stories/abu-dhabi-a-city-that-builds-the-future.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/abu-dhabi-a-city-that-builds-the-future-s.webp" srcset="../img/abu-dhabi-a-city-that-builds-the-future-s.webp 720w, ../img/abu-dhabi-a-city-that-builds-the-future.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Feels Like Home</span>
+    <h2 class="next__title">Abu Dhabi: A City That Builds The Future</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/aramex-the-middle-easts-logistics-powerhouse-s.webp" srcset="../img/aramex-the-middle-easts-logistics-powerhouse-s.webp 720w, ../img/aramex-the-middle-easts-logistics-powerhouse.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:279">Business</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/aramex-the-middle-easts-logistics-powerhouse.html">Aramex: The Middle East’s Logistics Powerhouse</a></h3>
-    <p class="card__text">Where a belief in plugging the Middle East into the world’s express-delivery system on equal terms can take you.</p>
-    <p class="card__meta">13 Jan 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/how-careem-became-a-regional-habit-s.webp" srcset="../img/how-careem-became-a-regional-habit-s.webp 720w, ../img/how-careem-became-a-regional-habit.webp 999w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="999" height="562" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:279">Business</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/how-careem-became-a-regional-habit.html">How Careem Became a Regional Habit</a></h3>
-    <p class="card__text">If you land in Dubai with a suitcase, a bit of jet lag and zero idea how anything works, there is a good chance your first local friend will be green and named Careem.</p>
-    <p class="card__meta">25 Nov 2025 · 3 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

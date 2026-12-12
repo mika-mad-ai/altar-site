@@ -13,9 +13,21 @@ A redesign proposal for [altar.ae](https://altar.ae): mobile-first, fast, static
 
 All text and photos come from the current altar.ae site.
 
+## Films (Gemini / Veo)
+
+The site already works with photos. Drop the generated films in and rebuild:
+
+```
+scripts/add_media.sh hero    hero-16x9.mp4 hero-9x16.mp4   # scroll-driven opening
+scripts/add_media.sh tv      tv-reel.mp4                    # ALTĀR TV section
+scripts/add_media.sh ambient ambient.mp4                    # loop behind "About ALTĀR"
+```
+
+Prompts are in [PROMPTS.md](PROMPTS.md).
+
 ## How it works
 
-No framework. `build.py` turns `data/*.json` and `src/` into plain HTML in `docs/`, which GitHub Pages serves.
+Motion: GSAP (ScrollTrigger, SplitText) and Lenis, vendored in `src/vendor/`. No framework: `build.py` turns `data/*.json` and `src/` into plain HTML in `docs/`, which GitHub Pages serves.
 
 ```
 python3 build.py                      # rebuild docs/

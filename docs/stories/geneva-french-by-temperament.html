@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Geneva: French by Temperament — ALTĀR</title>
 <meta name="description" content="The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Geneva: French by Temperament — ALTĀR">
 <meta property="og:description" content="The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:235">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a></div>
-    <h1 class="story__title">Geneva: French by Temperament</h1>
-    <p class="story__excerpt">The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich.</p>
-    <div class="story__meta">
-      <time datetime="2025-12-29">29 Dec 2025</time><span>2 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/geneva-french-by-temperament-s.webp" srcset="../img/geneva-french-by-temperament-s.webp 720w, ../img/geneva-french-by-temperament.webp 1600w" sizes="100vw" width="1600" height="900" alt="Geneva: French by Temperament" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=travel">Travel</a>
+      <h1 class="art-hero__title" data-lines>Geneva: French by Temperament</h1>
+      <p class="lead">The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2025-12-29">29 December 2025</time><span>2 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/geneva-french-by-temperament-s.webp" srcset="../img/geneva-french-by-temperament-s.webp 720w, ../img/geneva-french-by-temperament.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="900" alt="Geneva: French by Temperament" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">The city is Swiss in function – precise, orderly, quietly efficient – but culturally it leans unmistakably French. The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich. That contrast gives the city its tension and its charm.</p><p>This personality comes partly from geography. Geneva sits at the western edge of the country, pressed against France, open to cross-border life in a way most Swiss cities aren’t. People commute daily from across the border. Menus, accents, and habits mix naturally.</p><p>The setting does a lot of the work. The city opens directly onto Lake Geneva, and the lake flattens it visually and emotionally. It reflects light, stretches horizons, and keeps Geneva from feeling enclosed or heavy. On clear days, the Alps sit quietly in the background – present, but not dominating.</p><figure><img src="../img/geneva-french-by-temperament-1-s.webp" srcset="../img/geneva-french-by-temperament-1-s.webp 720w, ../img/geneva-french-by-temperament-1.webp 1440w" sizes="(min-width: 60rem) 56rem, 100vw" width="1440" height="958" alt="Geneva: French by Temperament, photo 1" loading="lazy" decoding="async"></figure><p>The most recognisable symbol of the city is the Jet d’Eau, and its story began in 1886 as a pressure-release valve for a hydraulic network. When local workshops and craftsmen shut down at the end of the workday, excess pressure in the system had to go somewhere, and the result was a plume of water shooting skyward. Over time, the jet moved to its present lakeside position, grew taller, and became a landmark – but its roots in practical engineering reflect the same mindset that shaped Geneva’s artisans: precision, utility, and quiet perfection. That origin suits Geneva well.</p><p>Watchmaking is where Geneva becomes globally dominant. This is effectively a capital of haute horlogerie, anchored by the Grand Prix d’Horlogerie de Genève, the most important awards event in the industry. Many of the greatest manufactures either originated here or maintain deep roots in the region. What matters most, however, is the ecosystem itself – independent workshops, restorers, historians, designers, and collectors all orbit the city. Nobody advertises this. It’s assumed you already know.</p><figure><img src="../img/geneva-french-by-temperament-2-s.webp" srcset="../img/geneva-french-by-temperament-2-s.webp 720w, ../img/geneva-french-by-temperament-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="1067" alt="Geneva: French by Temperament, photo 2" loading="lazy" decoding="async"></figure><p>That restraint is tied to the city’s Calvinist background. John Calvin’s influence shaped Geneva into a place that historically distrusted excess, spectacle, and unnecessary display. While modern Geneva is international and wealthy, traces of that mindset remain. Luxury exists, but it’s understated. Wealth is visible, but rarely loud. Even today, the city prefers discretion over performance. This moral architecture still influences how Geneva moves – measured, controlled, careful not to oversell itself.</p><p>For tourists, the anchor points are clear. The old town rewards slow wandering rather than checklist sightseeing. Museums lean intellectual rather than immersive. International institutions add gravity without turning the city into a bureaucratic theme park. The lakefront invites walking, sitting, and watching time stretch.</p><p>What surprises many visitors is how calm the city feels for a global capital of diplomacy, finance, and watchmaking. Geneva hosts the world, but it doesn’t bend itself around tourists. Shops close early. Sundays are quiet. This can feel underwhelming if you expect constant stimulation, but deeply satisfying if you’re willing to adjust.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in Travel</a>
-    <a class="btn btn--violet" href="../stories/athens-history-at-street-level.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">The city is Swiss in function – precise, orderly, quietly efficient – but culturally it leans unmistakably French. The language, the cadence of conversation, the way cafés spill into pavements, even the rhythm of lunch hours all feel closer to Lyon than Zurich. That contrast gives the city its tension and its charm.</p><p>This personality comes partly from geography. Geneva sits at the western edge of the country, pressed against France, open to cross-border life in a way most Swiss cities aren’t. People commute daily from across the border. Menus, accents, and habits mix naturally.</p><p>The setting does a lot of the work. The city opens directly onto Lake Geneva, and the lake flattens it visually and emotionally. It reflects light, stretches horizons, and keeps Geneva from feeling enclosed or heavy. On clear days, the Alps sit quietly in the background – present, but not dominating.</p><figure data-reveal-img><img src="../img/geneva-french-by-temperament-1-s.webp" srcset="../img/geneva-french-by-temperament-1-s.webp 720w, ../img/geneva-french-by-temperament-1.webp 1440w" sizes="(min-width: 64rem) 62rem, 100vw" width="1440" height="958" alt="Geneva: French by Temperament, photo 1" loading="lazy" decoding="async"></figure><p>The most recognisable symbol of the city is the Jet d’Eau, and its story began in 1886 as a pressure-release valve for a hydraulic network. When local workshops and craftsmen shut down at the end of the workday, excess pressure in the system had to go somewhere, and the result was a plume of water shooting skyward. Over time, the jet moved to its present lakeside position, grew taller, and became a landmark – but its roots in practical engineering reflect the same mindset that shaped Geneva’s artisans: precision, utility, and quiet perfection. That origin suits Geneva well.</p><p>Watchmaking is where Geneva becomes globally dominant. This is effectively a capital of haute horlogerie, anchored by the Grand Prix d’Horlogerie de Genève, the most important awards event in the industry. Many of the greatest manufactures either originated here or maintain deep roots in the region. What matters most, however, is the ecosystem itself – independent workshops, restorers, historians, designers, and collectors all orbit the city. Nobody advertises this. It’s assumed you already know.</p><figure data-reveal-img><img src="../img/geneva-french-by-temperament-2-s.webp" srcset="../img/geneva-french-by-temperament-2-s.webp 720w, ../img/geneva-french-by-temperament-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="1067" alt="Geneva: French by Temperament, photo 2" loading="lazy" decoding="async"></figure><p>That restraint is tied to the city’s Calvinist background. John Calvin’s influence shaped Geneva into a place that historically distrusted excess, spectacle, and unnecessary display. While modern Geneva is international and wealthy, traces of that mindset remain. Luxury exists, but it’s understated. Wealth is visible, but rarely loud. Even today, the city prefers discretion over performance. This moral architecture still influences how Geneva moves – measured, controlled, careful not to oversell itself.</p><p>For tourists, the anchor points are clear. The old town rewards slow wandering rather than checklist sightseeing. Museums lean intellectual rather than immersive. International institutions add gravity without turning the city into a bureaucratic theme park. The lakefront invites walking, sitting, and watching time stretch.</p><p>What surprises many visitors is how calm the city feels for a global capital of diplomacy, finance, and watchmaking. Geneva hosts the world, but it doesn’t bend itself around tourists. Shops close early. Sundays are quiet. This can feel underwhelming if you expect constant stimulation, but deeply satisfying if you’re willing to adjust.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in Travel</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/venice-a-place-that-shouldnt-really-work-s.webp" srcset="../img/venice-a-place-that-shouldnt-really-work-s.webp 720w, ../img/venice-a-place-that-shouldnt-really-work.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:235">Travel</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/venice-a-place-that-shouldnt-really-work.html">Venice: A Place That Shouldn’t Really Work</a></h3>
-    <p class="card__text">A city built directly on top of the water because somebody looked at a perfectly good piece of mainland and decided that would be too easy.</p>
-    <p class="card__meta">18 Aug 2026 · 4 min read</p>
+<a class="next" href="../stories/athens-history-at-street-level.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/athens-history-at-street-level-s.webp" srcset="../img/athens-history-at-street-level-s.webp 720w, ../img/athens-history-at-street-level.webp 1500w" sizes="100vw" width="1500" height="844" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Travel</span>
+    <h2 class="next__title">Athens: History at Street Level</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/ras-al-khaimah-where-the-uae-changes-shape-s.webp" srcset="../img/ras-al-khaimah-where-the-uae-changes-shape-s.webp 720w, ../img/ras-al-khaimah-where-the-uae-changes-shape.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:235">Travel</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/ras-al-khaimah-where-the-uae-changes-shape.html">Ras Al Khaimah: Where the UAE Changes Shape</a></h3>
-    <p class="card__text">The moment the landscape starts changing, it becomes clear that this part of the UAE operates on a completely different rhythm.</p>
-    <p class="card__meta">27 May 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp" srcset="../img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp 720w, ../img/bab-al-shams-a-deliberate-opposite-to-dubai.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:235">Travel</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/bab-al-shams-a-deliberate-opposite-to-dubai.html">Bab Al Shams: A Deliberate Opposite to Dubai</a></h3>
-    <p class="card__text">An unexpected setting of low-rise structures, sand-coloured walls, narrow pathways, and internal courtyards.</p>
-    <p class="card__meta">19 Apr 2026 · 2 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

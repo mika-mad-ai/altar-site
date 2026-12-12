@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>ALTĀR — The UAE Lifestyle Platform</title>
 <meta name="description" content="ALTĀR: media and inspiration from the UAE. Stories on travel, art, business, food and life in the Emirates.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="ALTĀR — The UAE Lifestyle Platform">
 <meta property="og:description" content="ALTĀR: media and inspiration from the UAE. Stories on travel, art, business, food and life in the Emirates.">
 <meta property="og:type" content="website">
@@ -14,432 +15,327 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script src="app.js" type="module"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
 </head>
-<body class="">
-<a class="sr-only" href="#main">Skip to content</a>
-<header class="header header--over">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> <span class="loader__bar"><i></i></span></div>
+<header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="stories.html">Stories</a><a href="index.html#topics">Topics</a><a href="locations.html">Locations</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
-    <a class="btn" href="index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="stories.html">Stories</a><a href="index.html#worlds">Worlds</a><a href="index.html#tv">ALTĀR TV</a><a href="locations.html">Locations</a><a href="index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="stories.html">Stories</a></li><li style="--i:1"><a href="index.html#topics">Topics</a></li><li style="--i:2"><a href="locations.html">Locations</a></li><li style="--i:3"><a href="index.html#about">About</a></li><li style="--i:4"><a href="index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="stories.html">Stories</a></li><li style="--i:1"><a href="index.html#worlds">Worlds</a></li><li style="--i:2"><a href="index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="locations.html">Locations</a></li><li style="--i:4"><a href="index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="stories.html?topic=travel">Travel</a><a href="stories.html?topic=art">Art</a><a href="stories.html?topic=business">Business</a><a href="stories.html?topic=food">Food</a><a href="stories.html?topic=the-worlds-best">The World’s Best</a><a href="stories.html?topic=the-uae-style">The UAE Style</a><a href="stories.html?topic=celebration">Celebration</a><a href="stories.html?topic=feels-like-home">Feels Like Home</a><a href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
-<section class="hero" data-hero aria-roledescription="carousel" aria-label="Latest stories">
-  <h1 class="sr-only">ALTĀR — The UAE lifestyle platform</h1>
-  <article class="slide is-active">
-      <img class="slide__img" src="img/why-dubai-mall-still-matters-s.webp" srcset="img/why-dubai-mall-still-matters-s.webp 720w, img/why-dubai-mall-still-matters.webp 1600w" sizes="100vw" width="1600" height="899" alt="" fetchpriority="high">
-      <div class="slide__body">
-        <span class="chip chip--solid" style="--h:58">Feels Like Home</span>
-        <h2 class="slide__title">Why Dubai Mall Still Matters</h2>
-        <p class="slide__text">Dubai has no shortage of malls. Yet almost 18 years after opening, this one remains difficult to replace.</p>
-        <a class="btn" href="stories/why-dubai-mall-still-matters.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section class="hero" aria-label="Welcome">
+  <div class="hero__stage">
+    <div class="hero__window"><div class="hero__media"><img src="img/dubais-new-years-eve-fireworks-and-festive-vibes-s.webp" srcset="img/dubais-new-years-eve-fireworks-and-festive-vibes-s.webp 720w, img/dubais-new-years-eve-fireworks-and-festive-vibes.webp 1511w" sizes="100vw" width="1511" height="850" alt="Dubai skyline at night" fetchpriority="high"></div><div class="hero__shade"></div></div>
+    <div class="hero__mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <p class="hero__intro">The UAE lifestyle platform</p>
+    <div class="hero__cue" aria-hidden="true">Scroll<i></i></div>
+    <div class="hero__end">
+      <div class="wrap">
+        <h1 class="hero__title" data-hero-title>The Emirates, <em>as we live them.</em></h1>
+        <div class="hero__row">
+          <p>Media and inspiration from the UAE: stories on travel, art, food and business, on screens across the city, in print and online.</p>
+          <a class="btn" href="#edit">Explore the stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
-    </article><article class="slide">
-      <img class="slide__img" src="img/venice-a-place-that-shouldnt-really-work-s.webp" srcset="img/venice-a-place-that-shouldnt-really-work-s.webp 720w, img/venice-a-place-that-shouldnt-really-work.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-      <div class="slide__body">
-        <span class="chip chip--solid" style="--h:235">Travel</span>
-        <h2 class="slide__title">Venice: A Place That Shouldn’t Really Work</h2>
-        <p class="slide__text">A city built directly on top of the water because somebody looked at a perfectly good piece of mainland and decided that would be too easy.</p>
-        <a class="btn" href="stories/venice-a-place-that-shouldnt-really-work.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article><article class="slide">
-      <img class="slide__img" src="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp" srcset="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp 720w, img/uae-mangroves-the-forests-that-shouldnt-be-here.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-      <div class="slide__body">
-        <span class="chip chip--solid" style="--h:58">Feels Like Home</span>
-        <h2 class="slide__title">UAE Mangroves: The Forests That Shouldn’t Be Here</h2>
-        <p class="slide__text">Head to the coast, get into a kayak, and within minutes you can find yourself paddling between trees growing directly out of salt water.</p>
-        <a class="btn" href="stories/uae-mangroves-the-forests-that-shouldnt-be-here.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article><article class="slide">
-      <img class="slide__img" src="img/dewa-the-utility-that-built-modern-dubai-s.webp" srcset="img/dewa-the-utility-that-built-modern-dubai-s.webp 720w, img/dewa-the-utility-that-built-modern-dubai.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async">
-      <div class="slide__body">
-        <span class="chip chip--solid" style="--h:160">The UAE Style</span>
-        <h2 class="slide__title">DEWA: The Utility That Built Modern Dubai</h2>
-        <p class="slide__text">The story of the organisation that keeps the lights on, the water flowing, and the city moving.</p>
-        <a class="btn" href="stories/dewa-the-utility-that-built-modern-dubai.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article><article class="slide">
-      <img class="slide__img" src="img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="img/how-dubai-makes-exercise-feel-normal-s.webp 720w, img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-      <div class="slide__body">
-        <span class="chip chip--solid" style="--h:195">Health</span>
-        <h2 class="slide__title">How Dubai Makes Exercise Feel Normal</h2>
-        <p class="slide__text">The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.</p>
-        <a class="btn" href="stories/how-dubai-makes-exercise-feel-normal.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-  <div class="hero__nav"><button class="hero__tab" type="button" aria-label="Story 1: Why Dubai Mall Still Matters"><i></i><span>Why Dubai Mall Still Matters</span></button><button class="hero__tab" type="button" aria-label="Story 2: Venice: A Place That Shouldn’t Really Work"><i></i><span>Venice: A Place That Shouldn’t Really Work</span></button><button class="hero__tab" type="button" aria-label="Story 3: UAE Mangroves: The Forests That Shouldn’t Be Here"><i></i><span>UAE Mangroves: The Forests That Shouldn’t Be Here</span></button><button class="hero__tab" type="button" aria-label="Story 4: DEWA: The Utility That Built Modern Dubai"><i></i><span>DEWA: The Utility That Built Modern Dubai</span></button><button class="hero__tab" type="button" aria-label="Story 5: How Dubai Makes Exercise Feel Normal"><i></i><span>How Dubai Makes Exercise Feel Normal</span></button></div>
+    </div>
+  </div>
 </section>
-
-<nav class="marquee" aria-label="Topics">
-  <div class="marquee__track"><div class="marquee__group"><a style="--h:235" href="stories.html?topic=travel">Travel</a><a style="--h:335" href="stories.html?topic=art">Art</a><a style="--h:279" href="stories.html?topic=business">Business</a><a style="--h:38" href="stories.html?topic=food">Food</a><a style="--h:88" href="stories.html?topic=the-worlds-best">The World’s Best</a><a style="--h:160" href="stories.html?topic=the-uae-style">The UAE Style</a><a style="--h:12" href="stories.html?topic=celebration">Celebration</a><a style="--h:58" href="stories.html?topic=feels-like-home">Feels Like Home</a><a style="--h:305" href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a style="--h:195" href="stories.html?topic=health">Health</a></div><div class="marquee__group" aria-hidden="true"><a tabindex="-1" style="--h:235" href="stories.html?topic=travel">Travel</a><a tabindex="-1" style="--h:335" href="stories.html?topic=art">Art</a><a tabindex="-1" style="--h:279" href="stories.html?topic=business">Business</a><a tabindex="-1" style="--h:38" href="stories.html?topic=food">Food</a><a tabindex="-1" style="--h:88" href="stories.html?topic=the-worlds-best">The World’s Best</a><a tabindex="-1" style="--h:160" href="stories.html?topic=the-uae-style">The UAE Style</a><a tabindex="-1" style="--h:12" href="stories.html?topic=celebration">Celebration</a><a tabindex="-1" style="--h:58" href="stories.html?topic=feels-like-home">Feels Like Home</a><a tabindex="-1" style="--h:305" href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a tabindex="-1" style="--h:195" href="stories.html?topic=health">Health</a></div></div>
-</nav>
-
-<section class="section">
+<section class="manifesto" aria-labelledby="manifesto-title">
+  <div class="manifesto__glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title">Just in</h2>
-      <a class="more" href="stories.html">All 70 stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="latest">
-      <div class="reveal"><article class="card card--lead">
-  <div class="card__media"><img src="img/air-arabia-how-sharjah-democratized-the-skies-s.webp" srcset="img/air-arabia-how-sharjah-democratized-the-skies-s.webp 720w, img/air-arabia-how-sharjah-democratized-the-skies.webp 1600w" sizes="(min-width: 60rem) 55vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:279">Business</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/air-arabia-how-sharjah-democratized-the-skies.html">Air Arabia: How Sharjah Democratized the Skies</a></h3>
-    <p class="card__text">An airline that made flying cheaper and simpler in a region where air travel had often been associated with premium service.</p>
-    <p class="card__meta">15 Jun 2026 · 3 min read</p>
-  </div>
-</article></div>
-      <ul class="latest__list reveal"><li><article class="card card--row">
-  <div class="card__media"><img src="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp" srcset="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp 720w, img/coca-cola-arena-the-pulse-of-all-things-live.webp 1600w" sizes="9rem" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="card__body">
-    <span class="chip" style="--h:58">Feels Like Home</span>
-    <h3 class="card__title"><a href="stories/coca-cola-arena-the-pulse-of-all-things-live.html">Coca-Cola Arena: The Pulse of All Things Live</a></h3>
-    
-    <p class="card__meta">10 Jun 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card card--row">
-  <div class="card__media"><img src="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp" srcset="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp 720w, img/ras-al-khaimah-where-the-uae-changes-shape.webp 1600w" sizes="9rem" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="card__body">
-    <span class="chip" style="--h:235">Travel</span>
-    <h3 class="card__title"><a href="stories/ras-al-khaimah-where-the-uae-changes-shape.html">Ras Al Khaimah: Where the UAE Changes Shape</a></h3>
-    
-    <p class="card__meta">27 May 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card card--row">
-  <div class="card__media"><img src="img/dubais-landmark-hospitals-the-infrastructure-of-care-s.webp" srcset="img/dubais-landmark-hospitals-the-infrastructure-of-care-s.webp 720w, img/dubais-landmark-hospitals-the-infrastructure-of-care.webp 1600w" sizes="9rem" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="card__body">
-    <span class="chip" style="--h:195">Health</span>
-    <h3 class="card__title"><a href="stories/dubais-landmark-hospitals-the-infrastructure-of-care.html">Dubai’s Landmark Hospitals: The Infrastructure of Care</a></h3>
-    
-    <p class="card__meta">21 May 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card card--row">
-  <div class="card__media"><img src="img/dubai-healthcare-city-the-neighborhood-that-heals-s.webp" srcset="img/dubai-healthcare-city-the-neighborhood-that-heals-s.webp 720w, img/dubai-healthcare-city-the-neighborhood-that-heals.webp 1600w" sizes="9rem" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="card__body">
-    <span class="chip" style="--h:195">Health</span>
-    <h3 class="card__title"><a href="stories/dubai-healthcare-city-the-neighborhood-that-heals.html">Dubai Healthcare City: The Neighborhood That Heals</a></h3>
-    
-    <p class="card__meta">19 May 2026 · 2 min read</p>
-  </div>
-</article></li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--mist" id="topics">
-  <div class="wrap">
-    <div class="section__head">
-      <div>
-        <h2 class="section__title">Ten ways into the Emirates</h2>
-        <p class="section__sub">Pick a mood. Every rubric has its own colour, so you always know where you are.</p>
-      </div>
-    </div>
-    <div class="topics"><a class="topic topic--wide" style="--h:235" href="stories.html?topic=travel">
-      <img src="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp" srcset="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp 720w, img/bab-al-shams-a-deliberate-opposite-to-dubai.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Travel</span>
-      <span class="topic__count" aria-label="13 stories">13</span>
-    </a><a class="topic" style="--h:335" href="stories.html?topic=art">
-      <img src="img/dubai-frame-a-city-looking-at-itself-s.webp" srcset="img/dubai-frame-a-city-looking-at-itself-s.webp 720w, img/dubai-frame-a-city-looking-at-itself.webp 1368w" sizes="(min-width: 60rem) 40vw, 92vw" width="1368" height="770" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Art</span>
-      <span class="topic__count" aria-label="8 stories">8</span>
-    </a><a class="topic" style="--h:279" href="stories.html?topic=business">
-      <img src="img/aramex-the-middle-easts-logistics-powerhouse-s.webp" srcset="img/aramex-the-middle-easts-logistics-powerhouse-s.webp 720w, img/aramex-the-middle-easts-logistics-powerhouse.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Business</span>
-      <span class="topic__count" aria-label="8 stories">8</span>
-    </a><a class="topic" style="--h:38" href="stories.html?topic=food">
-      <img src="img/ramadan-dining-in-dubai-discover-the-best-iftar-suhoor-and-t-s.webp" srcset="img/ramadan-dining-in-dubai-discover-the-best-iftar-suhoor-and-t-s.webp 720w, img/ramadan-dining-in-dubai-discover-the-best-iftar-suhoor-and-t.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="920" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Food</span>
-      <span class="topic__count" aria-label="6 stories">6</span>
-    </a><a class="topic" style="--h:88" href="stories.html?topic=the-worlds-best">
-      <img src="img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind-s.webp" srcset="img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind-s.webp 720w, img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">The World’s Best</span>
-      <span class="topic__count" aria-label="8 stories">8</span>
-    </a><a class="topic topic--wide" style="--h:160" href="stories.html?topic=the-uae-style">
-      <img src="img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp" srcset="img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp 720w, img/dubai-duty-free-tennis-championships-a-february-ritual.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">The UAE Style</span>
-      <span class="topic__count" aria-label="9 stories">9</span>
-    </a><a class="topic" style="--h:12" href="stories.html?topic=celebration">
-      <img src="img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp" srcset="img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp 720w, img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Celebration</span>
-      <span class="topic__count" aria-label="3 stories">3</span>
-    </a><a class="topic" style="--h:58" href="stories.html?topic=feels-like-home">
-      <img src="img/emirates-towers-the-geometry-of-a-city-becoming-itself-s.webp" srcset="img/emirates-towers-the-geometry-of-a-city-becoming-itself-s.webp 720w, img/emirates-towers-the-geometry-of-a-city-becoming-itself.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="897" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Feels Like Home</span>
-      <span class="topic__count" aria-label="9 stories">9</span>
-    </a><a class="topic" style="--h:305" href="stories.html?topic=culture-tradition">
-      <img src="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp" srcset="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp 720w, img/bab-al-shams-a-deliberate-opposite-to-dubai.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Culture &amp; Tradition</span>
-      <span class="topic__count" aria-label="4 stories">4</span>
-    </a><a class="topic" style="--h:195" href="stories.html?topic=health">
-      <img src="img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="img/how-dubai-makes-exercise-feel-normal-s.webp 720w, img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="(min-width: 60rem) 40vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-      <span class="topic__name">Health</span>
-      <span class="topic__count" aria-label="3 stories">3</span>
-    </a></div>
-  </div>
-</section>
-
-<section class="section section--night">
-  <div class="wrap">
-    <div class="section__head">
-      <div>
-        <h2 class="section__title">Out of office</h2>
-        <p class="section__sub">13 escapes, from a mountain road in Hatta to a canal in Venice.</p>
-      </div>
-      <div class="rail-btns">
-        <button type="button" data-rail-btn="rail-travel" data-dir="-1" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button type="button" data-rail-btn="rail-travel" data-dir="1" aria-label="More stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-  </div>
-  <div class="rail" id="rail-travel" tabindex="0" role="region" aria-label="Travel stories"><article class="poster">
-  <img src="img/venice-a-place-that-shouldnt-really-work-s.webp" srcset="img/venice-a-place-that-shouldnt-really-work-s.webp 720w, img/venice-a-place-that-shouldnt-really-work.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/venice-a-place-that-shouldnt-really-work.html">Venice: A Place That Shouldn’t Really Work</a></h3>
-  <p class="poster__meta">18 Aug 2026 · 4 min read</p>
-</article><article class="poster">
-  <img src="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp" srcset="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp 720w, img/ras-al-khaimah-where-the-uae-changes-shape.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/ras-al-khaimah-where-the-uae-changes-shape.html">Ras Al Khaimah: Where the UAE Changes Shape</a></h3>
-  <p class="poster__meta">27 May 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp" srcset="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp 720w, img/bab-al-shams-a-deliberate-opposite-to-dubai.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/bab-al-shams-a-deliberate-opposite-to-dubai.html">Bab Al Shams: A Deliberate Opposite to Dubai</a></h3>
-  <p class="poster__meta">19 Apr 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp" srcset="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp 720w, img/khorfakkan-sharjahs-window-to-the-open-sea.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/khorfakkan-sharjahs-window-to-the-open-sea.html">Khorfakkan: Sharjah’s Window to the Open Sea</a></h3>
-  <p class="poster__meta">18 Apr 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/paris-the-city-that-became-an-idea-s.webp" srcset="img/paris-the-city-that-became-an-idea-s.webp 720w, img/paris-the-city-that-became-an-idea.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/paris-the-city-that-became-an-idea.html">Paris: The City That Became an Idea</a></h3>
-  <p class="poster__meta">5 Apr 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/sharjah-the-quiet-half-of-a-shared-city-s.webp" srcset="img/sharjah-the-quiet-half-of-a-shared-city-s.webp 720w, img/sharjah-the-quiet-half-of-a-shared-city.webp 1459w" sizes="(min-width: 48rem) 19rem, 74vw" width="1459" height="821" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/sharjah-the-quiet-half-of-a-shared-city.html">Sharjah: The Quiet Half of a Shared City</a></h3>
-  <p class="poster__meta">20 Feb 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/istanbul-where-empires-meet-the-sea-s.webp" srcset="img/istanbul-where-empires-meet-the-sea-s.webp 720w, img/istanbul-where-empires-meet-the-sea.webp 1395w" sizes="(min-width: 48rem) 19rem, 74vw" width="1395" height="785" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/istanbul-where-empires-meet-the-sea.html">Istanbul: Where Empires Meet the Sea</a></h3>
-  <p class="poster__meta">29 Jan 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/bahrain-familiar-but-not-the-same-s.webp" srcset="img/bahrain-familiar-but-not-the-same-s.webp 720w, img/bahrain-familiar-but-not-the-same.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="872" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/bahrain-familiar-but-not-the-same.html">Bahrain: Familiar, But Not the Same</a></h3>
-  <p class="poster__meta">19 Jan 2026 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/geneva-french-by-temperament-s.webp" srcset="img/geneva-french-by-temperament-s.webp 720w, img/geneva-french-by-temperament.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/geneva-french-by-temperament.html">Geneva: French by Temperament</a></h3>
-  <p class="poster__meta">29 Dec 2025 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/athens-history-at-street-level-s.webp" srcset="img/athens-history-at-street-level-s.webp 720w, img/athens-history-at-street-level.webp 1500w" sizes="(min-width: 48rem) 19rem, 74vw" width="1500" height="844" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/athens-history-at-street-level.html">Athens: History at Street Level</a></h3>
-  <p class="poster__meta">28 Dec 2025 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/al-ain-the-uaes-soul-in-a-city-s.webp" srcset="img/al-ain-the-uaes-soul-in-a-city-s.webp 720w, img/al-ain-the-uaes-soul-in-a-city.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/al-ain-the-uaes-soul-in-a-city.html">Al Ain: The UAE’s Soul in a City</a></h3>
-  <p class="poster__meta">2 Oct 2025 · 3 min read</p>
-</article><article class="poster">
-  <img src="img/qatar-a-neighbor-worth-visiting-s.webp" srcset="img/qatar-a-neighbor-worth-visiting-s.webp 720w, img/qatar-a-neighbor-worth-visiting.webp 1600w" sizes="(min-width: 48rem) 19rem, 74vw" width="1600" height="899" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/qatar-a-neighbor-worth-visiting.html">Qatar: A Neighbor Worth Visiting</a></h3>
-  <p class="poster__meta">20 Sep 2025 · 2 min read</p>
-</article><article class="poster">
-  <img src="img/hatta-dubais-mountain-refuge-s.webp" srcset="img/hatta-dubais-mountain-refuge-s.webp 720w, img/hatta-dubais-mountain-refuge.webp 1280w" sizes="(min-width: 48rem) 19rem, 74vw" width="1280" height="960" alt="" loading="lazy" decoding="async">
-  <span class="chip chip--solid" style="--h:235">Travel</span>
-  <h3 class="poster__title"><a href="stories/hatta-dubais-mountain-refuge.html">Hatta: Dubai’s Mountain Refuge</a></h3>
-  <p class="poster__meta">14 Aug 2025 · 2 min read</p>
-</article></div>
-  <div class="wrap" style="margin-top:1.75rem"><a class="more" href="stories.html?topic=travel">All travel stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section__head">
-      <div>
-        <h2 class="section__title">Life here, up close</h2>
-        <p class="section__sub">The malls, marinas, metros and mangroves that make up an ordinary week in the UAE.</p>
-      </div>
-      <a class="more" href="stories.html?topic=feels-like-home">More like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <ul class="grid grid--trim"><li><article class="card">
-  <div class="card__media"><img src="img/emirates-towers-the-geometry-of-a-city-becoming-itself-s.webp" srcset="img/emirates-towers-the-geometry-of-a-city-becoming-itself-s.webp 720w, img/emirates-towers-the-geometry-of-a-city-becoming-itself.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="897" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/emirates-towers-the-geometry-of-a-city-becoming-itself.html">Emirates Towers: The Geometry of a City Becoming Itself</a></h3>
-    <p class="card__text">These two geometrical siblings appeared at a moment when Dubai was still assembling its identity — and helped fix it in place.</p>
-    <p class="card__meta">28 Apr 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/abu-dhabi-islands-one-city-many-worlds-s.webp" srcset="img/abu-dhabi-islands-one-city-many-worlds-s.webp 720w, img/abu-dhabi-islands-one-city-many-worlds.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/abu-dhabi-islands-one-city-many-worlds.html">Abu Dhabi Islands: One City, Many Worlds</a></h3>
-    <p class="card__text">The UAE’s capital is often understood as a single city, but in reality it unfolds across water.</p>
-    <p class="card__meta">5 Apr 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/etihad-rail-the-nations-next-grand-project-on-track-s.webp" srcset="img/etihad-rail-the-nations-next-grand-project-on-track-s.webp 720w, img/etihad-rail-the-nations-next-grand-project-on-track.webp 1200w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/etihad-rail-the-nations-next-grand-project-on-track.html">Etihad Rail: The Nation’s Next Grand Project on Track</a></h3>
-    <p class="card__text">With flights temporarily suspended, the UAE turned to its still-emerging national railway, which brought more than 350 people home from the Saudi border and offered a glimpse of the network’s potential.</p>
-    <p class="card__meta">5 Mar 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp" srcset="img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp 720w, img/dubai-duty-free-tennis-championships-a-february-ritual.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/dubai-duty-free-tennis-championships-a-february-ritual.html">Dubai Duty Free Tennis Championships: A February Ritual</a></h3>
-    <p class="card__text">The annual event arrives with a rhythm of floodlit matches, unhurried hospitality, and the particular elegance that only tennis seems to sustain.</p>
-    <p class="card__meta">25 Feb 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/pets-in-dubai-a-very-organized-affair-s.webp" srcset="img/pets-in-dubai-a-very-organized-affair-s.webp 720w, img/pets-in-dubai-a-very-organized-affair.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/pets-in-dubai-a-very-organized-affair.html">Pets in Dubai: A Very Organized Affair</a></h3>
-    <p class="card__text">Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, but the city will make sure you stay organized.</p>
-    <p class="card__meta">2 Feb 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/uae-souvenirs-that-arent-cliche-s.webp" srcset="img/uae-souvenirs-that-arent-cliche-s.webp 720w, img/uae-souvenirs-that-arent-cliche.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="901" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/uae-souvenirs-that-arent-cliche.html">UAE Souvenirs That Aren’t Cliché</a></h3>
-    <p class="card__text">Dubai is full of souvenirs that feel real, thoughtful, and very local – you just need to know where to look.</p>
-    <p class="card__meta">23 Dec 2025 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/why-dubai-plays-golf-s.webp" srcset="img/why-dubai-plays-golf-s.webp 720w, img/why-dubai-plays-golf.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/why-dubai-plays-golf.html">Why Dubai Plays Golf</a></h3>
-    <p class="card__text">Equal parts sport, social life, and urban design trick. Golf is popular here – and in a very Dubai way.</p>
-    <p class="card__meta">17 Dec 2025 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="img/dubais-public-transport-s.webp" srcset="img/dubais-public-transport-s.webp 720w, img/dubais-public-transport.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="stories/dubais-public-transport.html">Dubai’s Public Transport</a></h3>
-    <p class="card__text">It exists and it works well, but the city was built with cars in mind – and that explains everything.</p>
-    <p class="card__meta">15 Dec 2025 · 2 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
-
-<section class="section section--mist" id="about">
-  <div class="wrap about">
-    <div class="reveal">
-      <h2 class="about__lead">ALTĀR reaches the UAE’s active residents in the moments that matter: <em>over meals, on the move,</em> and in the daily rhythm of real life.</h2>
-      <p class="about__text">We are the UAE’s multi-channel lifestyle platform. Our ecosystem combines indoor TV, a quarterly magazine and an always-on social media presence, each designed to spark conversation, drive inspiration and deliver actionable results for both our audience and our partners.</p>
-      <div class="about__cta">
-        <a class="btn btn--violet" href="#contact">Partner with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost" href="https://drive.google.com/file/d/1S237nkNGhHTCWnBONTTZMgahSIgqGHYC/view" target="_blank" rel="noopener">View the presentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </div>
-    <ul class="channels reveal">
-      <li class="channel" style="--h:279"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="25" rx="4"/><path d="M17 41h14M21 19.5v7l6.5-3.5z"/></svg><h3 class="channel__name">ALTĀR TV</h3><p class="channel__text">Indoor TV, playing in venues across the city.</p></li>
-      <li class="channel" style="--h:38"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V8c-7 0-13 1-17 4zM24 12v28"/></svg><h3 class="channel__name">ALTĀR MAG</h3><p class="channel__text">The quarterly magazine, in print.</p></li>
-      <li class="channel" style="--h:335"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10"/><circle cx="24" cy="24" r="8"/><path d="M34 14h.01"/></svg><h3 class="channel__name">ALTĀR Social</h3><p class="channel__text">Always on. <a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener"><u>@altar.ae</u></a> on Instagram.</p></li>
+    <span class="kicker" data-fade>About ALTĀR</span>
+    <h2 class="sr-only" id="manifesto-title">About ALTĀR</h2>
+    <p class="manifesto__text" data-words style="margin-top:2rem">ALTĀR reaches the UAE’s active residents in the moments that matter: <em>over meals, on the move,</em> and in the daily rhythm of real life.</p>
+    <ul class="channels">
+      <li class="channel" data-fade><span>On screen</span><h3>ALTĀR <em>TV</em></h3><p>Indoor TV, playing in restaurants, clinics and salons across Dubai.</p></li>
+      <li class="channel" data-fade><span>In print</span><h3>ALTĀR <em>MAG</em></h3><p>The quarterly magazine, made to be picked up and kept.</p></li>
+      <li class="channel" data-fade><span>Always on</span><h3>ALTĀR <em>Social</em></h3><p>Every day on Instagram, <a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae</a></p></li>
     </ul>
   </div>
 </section>
-
-<section class="venues" aria-labelledby="venues-title">
-  <div class="wrap"><h2 class="venues__title" id="venues-title">Find ALTĀR in 39 places around Dubai</h2></div>
-  <div class="venues__rows" aria-hidden="true"><div class="venues__row"><ul><li>Regale<small>Business Bay</small></li><li>Bioscalar<small>Jumeirah</small></li><li>Khiva<small>Bluewaters</small></li><li>Besar<small>Bluewaters</small></li><li>Layali Marina Lounge<small>Marina</small></li><li>Reef &amp; Beef<small>Downtown</small></li><li>Offline Beauty Salon<small>Al Barari</small></li><li>Cabana Beach Club<small>Palm Jumeirah</small></li><li>Shines Beauty Salon<small>Marina</small></li><li>Epilate Me Clinic<small>JLT</small></li><li>Kings Rental<small>Al Quoz</small></li><li>Levita Ballet Studio<small>Motor City</small></li><li>NL Star<small>JBR</small></li><li>Next Level Child School<small>Marina</small></li><li>Modern Clinic<small>DIFC</small></li><li>ART Pilates<small>Marina</small></li><li>Hookah Market<small>Business Bay</small></li><li>Sugar Beauty Salon<small>Business Bay</small></li></ul><ul aria-hidden="true"><li>Regale<small>Business Bay</small></li><li>Bioscalar<small>Jumeirah</small></li><li>Khiva<small>Bluewaters</small></li><li>Besar<small>Bluewaters</small></li><li>Layali Marina Lounge<small>Marina</small></li><li>Reef &amp; Beef<small>Downtown</small></li><li>Offline Beauty Salon<small>Al Barari</small></li><li>Cabana Beach Club<small>Palm Jumeirah</small></li><li>Shines Beauty Salon<small>Marina</small></li><li>Epilate Me Clinic<small>JLT</small></li><li>Kings Rental<small>Al Quoz</small></li><li>Levita Ballet Studio<small>Motor City</small></li><li>NL Star<small>JBR</small></li><li>Next Level Child School<small>Marina</small></li><li>Modern Clinic<small>DIFC</small></li><li>ART Pilates<small>Marina</small></li><li>Hookah Market<small>Business Bay</small></li><li>Sugar Beauty Salon<small>Business Bay</small></li></ul></div><div class="venues__row"><ul><li>Dentoderm<small>Marina</small></li><li>Liks Nail<small>Business Bay</small></li><li>Skin Love<small>Barsha Heights</small></li><li>Kaluga Hair<small>Jumeirah</small></li><li>Symmetry Center<small>Umm Al Sheif</small></li><li>VOLNA Beauty Salon<small>Al Safa</small></li><li>Action in Motion<small>Marina</small></li><li>Al Royall<small>Marina</small></li><li>Monkeyhub Cafe<small>Al Quoz</small></li><li>Ella Transfer<small>Al Quoz</small></li><li>You Kang Medical Clinic<small>Marina</small></li><li>Qilin China House<small>Marina</small></li><li>Naturopathy Touch<small>JLT</small></li><li>Wagyu Sushi Restaurant<small>Marina</small></li><li>Hide Clinic<small>Marina</small></li><li>Terra Italia<small>Jumeirah</small></li><li>Villa 8 Salon &amp; Spa<small>Jumeirah</small></li><li>HOTWORX<small>Bluewaters</small></li><li>The Hound<small>Sobha Hartland</small></li></ul><ul aria-hidden="true"><li>Dentoderm<small>Marina</small></li><li>Liks Nail<small>Business Bay</small></li><li>Skin Love<small>Barsha Heights</small></li><li>Kaluga Hair<small>Jumeirah</small></li><li>Symmetry Center<small>Umm Al Sheif</small></li><li>VOLNA Beauty Salon<small>Al Safa</small></li><li>Action in Motion<small>Marina</small></li><li>Al Royall<small>Marina</small></li><li>Monkeyhub Cafe<small>Al Quoz</small></li><li>Ella Transfer<small>Al Quoz</small></li><li>You Kang Medical Clinic<small>Marina</small></li><li>Qilin China House<small>Marina</small></li><li>Naturopathy Touch<small>JLT</small></li><li>Wagyu Sushi Restaurant<small>Marina</small></li><li>Hide Clinic<small>Marina</small></li><li>Terra Italia<small>Jumeirah</small></li><li>Villa 8 Salon &amp; Spa<small>Jumeirah</small></li><li>HOTWORX<small>Bluewaters</small></li><li>The Hound<small>Sobha Hartland</small></li></ul></div></div>
-  <div class="wrap"><a class="btn btn--white" href="locations.html">See every location <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<section class="cover" aria-label="Cover story" data-cursor="Read">
+  <div class="cover__media" data-parallax><img src="img/why-dubai-mall-still-matters-s.webp" srcset="img/why-dubai-mall-still-matters-s.webp 720w, img/why-dubai-mall-still-matters.webp 1600w" sizes="100vw" width="1600" height="899" alt="Why Dubai Mall Still Matters" loading="lazy" decoding="async"></div>
+  <div class="wrap cover__body">
+    <span class="kicker">Cover story · Feels Like Home</span>
+    <h2 class="cover__title" data-lines><a href="stories/why-dubai-mall-still-matters.html">Why Dubai Mall Still Matters</a></h2>
+    <div class="cover__foot">
+      <p class="lead" style="max-width:30rem">Dubai has no shortage of malls. Yet almost 18 years after opening, this one remains difficult to replace.</p>
+    </div>
+    <a class="btn" href="stories/why-dubai-mall-still-matters.html">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
 </section>
-
-<section class="section" id="subscribe">
+<section class="edit" id="edit" aria-labelledby="edit-title">
   <div class="wrap">
-    <div class="signup reveal">
-      <div>
-        <h2 class="signup__title">New stories, straight to your inbox</h2>
-        <p class="signup__text">Leave your email and we will let you know when new articles and magazine issues are out.</p>
-      </div>
-      <form class="signup__form" data-form data-endpoint="" data-success="You are on the list. Thank you!">
-        <label class="sr-only" for="signup-email">Your email</label>
-        <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-        <button class="btn" type="submit">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="form__status" role="status" aria-live="polite"></p>
-      </form>
+    <div class="edit__head">
+      <div><span class="kicker">Latest</span><h2 class="display" id="edit-title" data-lines style="margin-top:1.25rem">The <em>Edit</em></h2></div>
+      <p data-fade>New stories from across the Emirates and the places within a short flight of them.</p>
+    </div>
+    <div class="edit__grid"><article class="story story--wide" data-speed="0" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/venice-a-place-that-shouldnt-really-work-s.webp" srcset="img/venice-a-place-that-shouldnt-really-work-s.webp 720w, img/venice-a-place-that-shouldnt-really-work.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="899" alt="Venice: A Place That Shouldn’t Really Work" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>Travel</b><span>4 min read</span></p>
+      <h3 class="story__title"><a href="stories/venice-a-place-that-shouldnt-really-work.html">Venice: A Place That Shouldn’t Really Work</a></h3>
+      <p class="story__text">A city built directly on top of the water because somebody looked at a perfectly good piece of mainland and decided that would be too easy.</p>
+    </article><article class="story story--tall" data-speed="0.12" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp" srcset="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp 720w, img/uae-mangroves-the-forests-that-shouldnt-be-here.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="899" alt="UAE Mangroves: The Forests That Shouldn’t Be Here" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>Feels Like Home</b><span>4 min read</span></p>
+      <h3 class="story__title"><a href="stories/uae-mangroves-the-forests-that-shouldnt-be-here.html">UAE Mangroves: The Forests That Shouldn’t Be Here</a></h3>
+      <p class="story__text">Head to the coast, get into a kayak, and within minutes you can find yourself paddling between trees growing directly out of salt water.</p>
+    </article><article class="story story--square" data-speed="-0.06" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/dewa-the-utility-that-built-modern-dubai-s.webp" srcset="img/dewa-the-utility-that-built-modern-dubai-s.webp 720w, img/dewa-the-utility-that-built-modern-dubai.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="1067" alt="DEWA: The Utility That Built Modern Dubai" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>The UAE Style</b><span>3 min read</span></p>
+      <h3 class="story__title"><a href="stories/dewa-the-utility-that-built-modern-dubai.html">DEWA: The Utility That Built Modern Dubai</a></h3>
+      <p class="story__text">The story of the organisation that keeps the lights on, the water flowing, and the city moving.</p>
+    </article><article class="story story--wide" data-speed="0.1" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="img/how-dubai-makes-exercise-feel-normal-s.webp 720w, img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>Health</b><span>3 min read</span></p>
+      <h3 class="story__title"><a href="stories/how-dubai-makes-exercise-feel-normal.html">How Dubai Makes Exercise Feel Normal</a></h3>
+      <p class="story__text">The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.</p>
+    </article><article class="story story--tall" data-speed="-0.04" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/air-arabia-how-sharjah-democratized-the-skies-s.webp" srcset="img/air-arabia-how-sharjah-democratized-the-skies-s.webp 720w, img/air-arabia-how-sharjah-democratized-the-skies.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="899" alt="Air Arabia: How Sharjah Democratized the Skies" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>Business</b><span>3 min read</span></p>
+      <h3 class="story__title"><a href="stories/air-arabia-how-sharjah-democratized-the-skies.html">Air Arabia: How Sharjah Democratized the Skies</a></h3>
+      <p class="story__text">An airline that made flying cheaper and simpler in a region where air travel had often been associated with premium service.</p>
+    </article><article class="story story--square" data-speed="0.14" data-cursor="Read">
+      <div class="story__media" data-reveal-img data-parallax><img src="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp" srcset="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp 720w, img/coca-cola-arena-the-pulse-of-all-things-live.webp 1600w" sizes="(min-width: 48rem) 50vw, 90vw" width="1600" height="900" alt="Coca-Cola Arena: The Pulse of All Things Live" loading="lazy" decoding="async"></div>
+      <p class="story__meta"><b>Feels Like Home</b><span>3 min read</span></p>
+      <h3 class="story__title"><a href="stories/coca-cola-arena-the-pulse-of-all-things-live.html">Coca-Cola Arena: The Pulse of All Things Live</a></h3>
+      <p class="story__text">Some buildings are built to be looked at. This one was built to be heard.</p>
+    </article></div>
+    <div class="edit__more"><a class="btn btn--ink" href="stories.html">All 70 stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+<section class="worlds" id="worlds" aria-labelledby="worlds-title">
+  <div class="worlds__pin">
+    <div class="wrap worlds__head">
+      <div><span class="kicker">Ten worlds</span><h2 class="display" id="worlds-title" data-lines style="margin-top:1.25rem">Choose your <em>Emirates</em></h2></div>
+      <p class="worlds__count" aria-hidden="true"><b data-world-now>01</b> / 10</p>
+    </div>
+    <div class="worlds__track"><a class="world" href="stories.html?topic=travel" data-cursor="View">
+      <div class="world__img"><img src="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp" srcset="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp 720w, img/khorfakkan-sharjahs-window-to-the-open-sea.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">01</span>
+      <span class="world__name">Travel</span>
+      <span class="world__sub"><span>13 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=art" data-cursor="View">
+      <div class="world__img"><img src="img/a-day-at-the-louvre-abu-dhabi-ordinary-and-not-at-all-ordina-s.webp" srcset="img/a-day-at-the-louvre-abu-dhabi-ordinary-and-not-at-all-ordina-s.webp 720w, img/a-day-at-the-louvre-abu-dhabi-ordinary-and-not-at-all-ordina.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">02</span>
+      <span class="world__name">Art</span>
+      <span class="world__sub"><span>8 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=business" data-cursor="View">
+      <div class="world__img"><img src="img/atlantis-a-tale-of-two-resorts-s.webp" srcset="img/atlantis-a-tale-of-two-resorts-s.webp 720w, img/atlantis-a-tale-of-two-resorts.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">03</span>
+      <span class="world__name">Business</span>
+      <span class="world__sub"><span>8 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=food" data-cursor="View">
+      <div class="world__img"><img src="img/ina-the-night-burns-brighter-s.webp" srcset="img/ina-the-night-burns-brighter-s.webp 540w, img/ina-the-night-burns-brighter.webp 1200w" sizes="(min-width: 48rem) 34rem, 85vw" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">04</span>
+      <span class="world__name">Food</span>
+      <span class="world__sub"><span>6 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=the-worlds-best" data-cursor="View">
+      <div class="world__img"><img src="img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind-s.webp" srcset="img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind-s.webp 720w, img/jumeirah-burj-al-arab-the-sail-still-catches-the-wind.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">05</span>
+      <span class="world__name">The World’s Best</span>
+      <span class="world__sub"><span>8 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=the-uae-style" data-cursor="View">
+      <div class="world__img"><img src="img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp" srcset="img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp 720w, img/dubai-marina-the-waterfront-that-made-the-city-move.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">06</span>
+      <span class="world__name">The UAE Style</span>
+      <span class="world__sub"><span>9 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=celebration" data-cursor="View">
+      <div class="world__img"><img src="img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp" srcset="img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp 720w, img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">07</span>
+      <span class="world__name">Celebration</span>
+      <span class="world__sub"><span>3 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=feels-like-home" data-cursor="View">
+      <div class="world__img"><img src="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp" srcset="img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp 720w, img/uae-mangroves-the-forests-that-shouldnt-be-here.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">08</span>
+      <span class="world__name">Feels Like Home</span>
+      <span class="world__sub"><span>9 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=culture-tradition" data-cursor="View">
+      <div class="world__img"><img src="img/three-uae-mosques-to-better-understand-islam-s.webp" srcset="img/three-uae-mosques-to-better-understand-islam-s.webp 720w, img/three-uae-mosques-to-better-understand-islam.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">09</span>
+      <span class="world__name">Culture &amp; Tradition</span>
+      <span class="world__sub"><span>4 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a><a class="world" href="stories.html?topic=health" data-cursor="View">
+      <div class="world__img"><img src="img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="img/how-dubai-makes-exercise-feel-normal-s.webp 720w, img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="(min-width: 48rem) 34rem, 85vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+      <span class="world__no">10</span>
+      <span class="world__name">Health</span>
+      <span class="world__sub"><span>3 stories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+    </a></div>
+  </div>
+</section>
+<section class="tv" id="tv" aria-labelledby="tv-title">
+  <div class="tv__frame" data-tv>
+    <div class="tv__media tv__slides"><img src="img/dubai-opera-the-citys-most-unexpected-silence-s.webp" srcset="img/dubai-opera-the-citys-most-unexpected-silence-s.webp 720w, img/dubai-opera-the-citys-most-unexpected-silence.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><img src="img/dubai-fashion-week-through-a-first-timers-eyes-s.webp" srcset="img/dubai-fashion-week-through-a-first-timers-eyes-s.webp 720w, img/dubai-fashion-week-through-a-first-timers-eyes.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><img src="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp" srcset="img/coca-cola-arena-the-pulse-of-all-things-live-s.webp 720w, img/coca-cola-arena-the-pulse-of-all-things-live.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><img src="img/the-cullinan-steak-at-its-finest-s.webp" srcset="img/the-cullinan-steak-at-its-finest-s.webp 576w, img/the-cullinan-steak-at-its-finest.webp 1280w" sizes="100vw" width="1280" height="1600" alt="" loading="lazy" decoding="async"><img src="img/yas-marina-circuit-feeling-the-hum-of-possibility-s.webp" srcset="img/yas-marina-circuit-feeling-the-hum-of-possibility-s.webp 720w, img/yas-marina-circuit-feeling-the-hum-of-possibility.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+    <span class="tv__live">Now showing</span>
+    <button class="tv__toggle" type="button" aria-label="Pause the film" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+    <div class="tv__body">
+      <h2 class="tv__name" id="tv-title">ALTĀR <em>TV</em></h2>
+      <p>Indoor screens in the places where Dubai sits down: over lunch, before an appointment, between two plans.</p>
     </div>
   </div>
 </section>
-
-<section class="section section--night" id="contact">
-  <div class="wrap contact">
+<section class="mag" id="magazine" aria-labelledby="mag-title">
+  <div class="wrap mag__grid">
+    <div class="mag__stage"><div class="tilt"><div class="issue" aria-hidden="true">
+      <img src="img/the-cullinan-steak-at-its-finest-s.webp" srcset="img/the-cullinan-steak-at-its-finest-s.webp 576w, img/the-cullinan-steak-at-its-finest.webp 1280w" sizes="(min-width: 60rem) 26rem, 78vw" width="1280" height="1600" alt="" loading="lazy" decoding="async">
+      <span class="issue__spine"></span>
+      <div class="issue__mast"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+      <ul class="issue__lines"><li>Why Dubai Mall Still Matters</li><li>Ras Al Khaimah</li><li>Kunafa: a sweet with memory</li><li>Inside Dubai Opera</li></ul>
+    </div></div></div>
+    <div class="mag__text">
+      <span class="kicker">In print</span>
+      <h2 class="display" id="mag-title" data-lines>The <em>quarterly</em></h2>
+      <p class="lead" data-fade>ALTĀR MAG collects the best of the platform on paper: long reads, portraits of the city and the addresses worth knowing, every season.</p>
+      <div class="mag__cta" data-fade><a class="btn" href="#partner">Advertise in the magazine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn btn--line" href="https://drive.google.com/file/d/1S237nkNGhHTCWnBONTTZMgahSIgqGHYC/view" target="_blank" rel="noopener">Media kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="escapes" aria-labelledby="escapes-title">
+  <div class="wrap escapes__head">
+    <div><span class="kicker">Travel</span><h2 class="display" id="escapes-title" data-lines style="margin-top:1.25rem">Out of <em>office</em></h2></div>
+    <a class="link" href="stories.html?topic=travel">All 13 escapes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="rail" data-rail tabindex="0" role="region" aria-label="Travel stories"><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/venice-a-place-that-shouldnt-really-work-s.webp" srcset="img/venice-a-place-that-shouldnt-really-work-s.webp 720w, img/venice-a-place-that-shouldnt-really-work.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="899" alt="Venice: A Place That Shouldn’t Really Work" loading="lazy" decoding="async"></div>
+      <p class="meta">4 min read</p>
+      <h3 class="poster__title"><a href="stories/venice-a-place-that-shouldnt-really-work.html">Venice: A Place That Shouldn’t Really Work</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp" srcset="img/ras-al-khaimah-where-the-uae-changes-shape-s.webp 720w, img/ras-al-khaimah-where-the-uae-changes-shape.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="900" alt="Ras Al Khaimah: Where the UAE Changes Shape" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/ras-al-khaimah-where-the-uae-changes-shape.html">Ras Al Khaimah: Where the UAE Changes Shape</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp" srcset="img/bab-al-shams-a-deliberate-opposite-to-dubai-s.webp 720w, img/bab-al-shams-a-deliberate-opposite-to-dubai.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="900" alt="Bab Al Shams: A Deliberate Opposite to Dubai" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/bab-al-shams-a-deliberate-opposite-to-dubai.html">Bab Al Shams: A Deliberate Opposite to Dubai</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp" srcset="img/khorfakkan-sharjahs-window-to-the-open-sea-s.webp 720w, img/khorfakkan-sharjahs-window-to-the-open-sea.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="900" alt="Khorfakkan: Sharjah’s Window to the Open Sea" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/khorfakkan-sharjahs-window-to-the-open-sea.html">Khorfakkan: Sharjah’s Window to the Open Sea</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/paris-the-city-that-became-an-idea-s.webp" srcset="img/paris-the-city-that-became-an-idea-s.webp 720w, img/paris-the-city-that-became-an-idea.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="900" alt="Paris: The City That Became an Idea" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/paris-the-city-that-became-an-idea.html">Paris: The City That Became an Idea</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/sharjah-the-quiet-half-of-a-shared-city-s.webp" srcset="img/sharjah-the-quiet-half-of-a-shared-city-s.webp 720w, img/sharjah-the-quiet-half-of-a-shared-city.webp 1459w" sizes="(min-width: 48rem) 22rem, 72vw" width="1459" height="821" alt="Sharjah: The Quiet Half of a Shared City" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/sharjah-the-quiet-half-of-a-shared-city.html">Sharjah: The Quiet Half of a Shared City</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/istanbul-where-empires-meet-the-sea-s.webp" srcset="img/istanbul-where-empires-meet-the-sea-s.webp 720w, img/istanbul-where-empires-meet-the-sea.webp 1395w" sizes="(min-width: 48rem) 22rem, 72vw" width="1395" height="785" alt="Istanbul: Where Empires Meet the Sea" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/istanbul-where-empires-meet-the-sea.html">Istanbul: Where Empires Meet the Sea</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/bahrain-familiar-but-not-the-same-s.webp" srcset="img/bahrain-familiar-but-not-the-same-s.webp 720w, img/bahrain-familiar-but-not-the-same.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="872" alt="Bahrain: Familiar, But Not the Same" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/bahrain-familiar-but-not-the-same.html">Bahrain: Familiar, But Not the Same</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/geneva-french-by-temperament-s.webp" srcset="img/geneva-french-by-temperament-s.webp 720w, img/geneva-french-by-temperament.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="900" alt="Geneva: French by Temperament" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/geneva-french-by-temperament.html">Geneva: French by Temperament</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/athens-history-at-street-level-s.webp" srcset="img/athens-history-at-street-level-s.webp 720w, img/athens-history-at-street-level.webp 1500w" sizes="(min-width: 48rem) 22rem, 72vw" width="1500" height="844" alt="Athens: History at Street Level" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/athens-history-at-street-level.html">Athens: History at Street Level</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/al-ain-the-uaes-soul-in-a-city-s.webp" srcset="img/al-ain-the-uaes-soul-in-a-city-s.webp 720w, img/al-ain-the-uaes-soul-in-a-city.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="899" alt="Al Ain: The UAE’s Soul in a City" loading="lazy" decoding="async"></div>
+      <p class="meta">3 min read</p>
+      <h3 class="poster__title"><a href="stories/al-ain-the-uaes-soul-in-a-city.html">Al Ain: The UAE’s Soul in a City</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/qatar-a-neighbor-worth-visiting-s.webp" srcset="img/qatar-a-neighbor-worth-visiting-s.webp 720w, img/qatar-a-neighbor-worth-visiting.webp 1600w" sizes="(min-width: 48rem) 22rem, 72vw" width="1600" height="899" alt="Qatar: A Neighbor Worth Visiting" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/qatar-a-neighbor-worth-visiting.html">Qatar: A Neighbor Worth Visiting</a></h3>
+    </article><article class="poster" data-cursor="Drag">
+      <div class="poster__media"><img src="img/hatta-dubais-mountain-refuge-s.webp" srcset="img/hatta-dubais-mountain-refuge-s.webp 720w, img/hatta-dubais-mountain-refuge.webp 1280w" sizes="(min-width: 48rem) 22rem, 72vw" width="1280" height="960" alt="Hatta: Dubai’s Mountain Refuge" loading="lazy" decoding="async"></div>
+      <p class="meta">2 min read</p>
+      <h3 class="poster__title"><a href="stories/hatta-dubais-mountain-refuge.html">Hatta: Dubai’s Mountain Refuge</a></h3>
+    </article></div>
+</section>
+<section class="places-band" aria-labelledby="places-title">
+  <div class="wrap places-band__head">
+    <span class="kicker">Where to find us</span>
+    <h2 class="title" id="places-title" data-lines>On screen in 39 addresses <em>across Dubai</em></h2>
+  </div>
+  <div class="roll" aria-hidden="true"><ul><li>Regale</li><li>Bioscalar</li><li>Khiva</li><li>Besar</li><li>Layali Marina Lounge</li><li>Reef &amp; Beef</li><li>Offline Beauty Salon</li><li>Cabana Beach Club</li><li>Shines Beauty Salon</li><li>Epilate Me Clinic</li><li>Kings Rental</li><li>Levita Ballet Studio</li><li>NL Star</li><li>Next Level Child School</li><li>Modern Clinic</li><li>ART Pilates</li><li>Hookah Market</li><li>Sugar Beauty Salon</li></ul><ul><li>Regale</li><li>Bioscalar</li><li>Khiva</li><li>Besar</li><li>Layali Marina Lounge</li><li>Reef &amp; Beef</li><li>Offline Beauty Salon</li><li>Cabana Beach Club</li><li>Shines Beauty Salon</li><li>Epilate Me Clinic</li><li>Kings Rental</li><li>Levita Ballet Studio</li><li>NL Star</li><li>Next Level Child School</li><li>Modern Clinic</li><li>ART Pilates</li><li>Hookah Market</li><li>Sugar Beauty Salon</li></ul></div>
+  <div class="roll roll--alt" aria-hidden="true"><ul><li>Dentoderm</li><li>Liks Nail</li><li>Skin Love</li><li>Kaluga Hair</li><li>Symmetry Center</li><li>VOLNA Beauty Salon</li><li>Action in Motion</li><li>Al Royall</li><li>Monkeyhub Cafe</li><li>Ella Transfer</li><li>You Kang Medical Clinic</li><li>Qilin China House</li><li>Naturopathy Touch</li><li>Wagyu Sushi Restaurant</li><li>Hide Clinic</li><li>Terra Italia</li><li>Villa 8 Salon &amp; Spa</li><li>HOTWORX</li><li>The Hound</li></ul><ul><li>Dentoderm</li><li>Liks Nail</li><li>Skin Love</li><li>Kaluga Hair</li><li>Symmetry Center</li><li>VOLNA Beauty Salon</li><li>Action in Motion</li><li>Al Royall</li><li>Monkeyhub Cafe</li><li>Ella Transfer</li><li>You Kang Medical Clinic</li><li>Qilin China House</li><li>Naturopathy Touch</li><li>Wagyu Sushi Restaurant</li><li>Hide Clinic</li><li>Terra Italia</li><li>Villa 8 Salon &amp; Spa</li><li>HOTWORX</li><li>The Hound</li></ul></div>
+  <div class="wrap places-band__cta">
+    <p class="lead">Restaurants, clinics, salons and studios, from the Marina to Al Barari.</p>
+    <a class="btn" href="locations.html">See every location <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<section class="partner" id="partner" aria-labelledby="partner-title">
+  <div class="wrap partner__grid">
     <div>
-      <h2 class="contact__title">Get in touch</h2>
-      <p class="contact__text">For media collaborations, advertising opportunities or partnership inquiries, tell us a little about you and we will come back to you.</p>
+      <span class="kicker">Partner with us</span>
+      <h2 class="display" id="partner-title" data-lines style="margin-top:1.25rem">Let’s make <em>something</em> together</h2>
+      <p class="lead" data-fade>For media collaborations, advertising opportunities or partnership inquiries, tell us a little about you and we will come back to you.</p>
+      <p data-fade style="margin-top:2rem"><a class="link" href="https://drive.google.com/file/d/1S237nkNGhHTCWnBONTTZMgahSIgqGHYC/view" target="_blank" rel="noopener">View the presentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
     </div>
     <form class="form" data-form data-endpoint="" data-success="Thank you. We will be in touch shortly.">
-      <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="field"><input id="c-name" name="name" autocomplete="name" placeholder=" " required><label for="c-name">Full name</label></div>
       <div class="form__pair">
-        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel" placeholder="+971"></div>
+        <div class="field"><input id="c-email" type="email" name="email" autocomplete="email" placeholder=" " required><label for="c-email">Email</label></div>
+        <div class="field"><input id="c-phone" type="tel" name="phone" autocomplete="tel" placeholder=" "><label for="c-phone">Phone</label></div>
       </div>
-      <div class="field"><label for="c-msg">Message (optional)</label><textarea id="c-msg" name="message"></textarea></div>
-      <button class="btn" type="submit">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="field"><textarea id="c-msg" name="message" placeholder=" "></textarea><label for="c-msg">Tell us about your project</label></div>
+      <button class="btn btn--copper" type="submit">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
       <p class="form__status" role="status" aria-live="polite"></p>
       <p class="form__note">By sending this form you agree to be contacted by ALTĀR about your inquiry.</p>
     </form>
   </div>
 </section>
-
 </main>
-<footer class="footer footer--line">
+<footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="stories.html">Stories</a></li>
-        <li><a href="locations.html">Locations</a></li>
-        <li><a href="index.html#about">About ALTĀR</a></li>
-        <li><a href="index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="stories.html?topic=travel">Travel</a></li><li><a href="stories.html?topic=art">Art</a></li><li><a href="stories.html?topic=business">Business</a></li><li><a href="stories.html?topic=food">Food</a></li><li><a href="stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="stories.html?topic=celebration">Celebration</a></li><li><a href="stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="index.html#about">ALTĀR MAG</a></li>
-        <li><a href="index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="index.html#tv">ALTĀR TV</a></li>
+          <li><a href="index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="stories.html?topic=travel">Travel</a></li><li><a href="stories.html?topic=art">Art</a></li><li><a href="stories.html?topic=business">Business</a></li><li><a href="stories.html?topic=food">Food</a></li><li><a href="stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="stories.html?topic=celebration">Celebration</a></li><li><a href="stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

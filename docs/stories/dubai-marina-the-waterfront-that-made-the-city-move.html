@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Dubai Marina: The Waterfront That Made the City Move — ALTĀR</title>
 <meta name="description" content="It doesn’t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It’s not the boldest part of the city, but it’s one of the places where everything feels in sync.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Dubai Marina: The Waterfront That Made the City Move — ALTĀR">
 <meta property="og:description" content="It doesn’t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It’s not the boldest part of the city, but it’s one of the places where everything feels in sync.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:160">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a></div>
-    <h1 class="story__title">Dubai Marina: The Waterfront That Made the City Move</h1>
-    <p class="story__excerpt">It doesn’t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It’s not the boldest part of the city, but it’s one of the places where everything feels in sync.</p>
-    <div class="story__meta">
-      <time datetime="2025-09-20">20 Sep 2025</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move.webp 1600w" sizes="100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=the-uae-style">The UAE Style</a>
+      <h1 class="art-hero__title" data-lines>Dubai Marina: The Waterfront That Made the City Move</h1>
+      <p class="lead">It doesn’t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It’s not the boldest part of the city, but it’s one of the places where everything feels in sync.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2025-09-20">20 September 2025</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move" fetchpriority="high"></div>
-  <div class="prose">
-    <p><strong>It doesn</strong>’<strong>t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It</strong>’<strong>s not the boldest part of the city, but it</strong>’<strong>s one of the places where everything feels in sync. This district shaped the rhythm of modern Dubai more than most realize, quietly embedding itself into the city</strong>’<strong>s everyday flow.</strong></p><p>When Dubai Marina first appeared in renderings in the late 1990s, the idea felt ambitious, even for a city known for thinking big. Rose from the desert sands, bordered by a seawall and a manmade canal system, Dubai Marina was always meant to be more than just a waterfront. The concept was to create a new kind of living in the region, a place where the city and the sea would meet naturally. Today, it’s hard to imagine Dubai without it.</p><p>Launched officially in 2003, the area was designed to bring urban life to the water’s edge, with residential towers, cafes, hotels, and boats all layered into one place. Inspired by Vancouver’s False Creek, Dubai Marina was developed as a full-scale waterfront district, pioneering high-density living by the water in the region. And despite initial skepticism, it worked, becoming a model for waterfront development across the region.</p><figure><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-1-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-1-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move-1.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move, photo 1" loading="lazy" decoding="async"></figure><p>Over two decades later, Dubai Marina doesn’t try to impress with novelty anymore. Instead, it’s settled into its role as one of the city’s most lived-in districts. You’ll find residents walking along the promenade in the mornings, tourists hopping on boat tours, joggers weaving through crowds, and cafes serving flat whites with marina views that never get old. The appeal isn’t just in its flash, though there’s still plenty of that, but in the easy mix of city life and everyday routine. The feeling of being part of a real, breathing neighborhood sets it apart from the many developments that came after.</p><p>The architectural spread is wide: glass towers with wraparound balconies, older mid-rise blocks with a sturdier look, and a few standout newcomers trying to keep the skyline fresh. Some buildings offer sharp, minimalist designs; others reflect the experimental energy of the 2000s boom. Life here revolves around the water, and it shows. The marina is home to over 500 boats, with pontoons weaving through the entire district like quiet arteries. Most days, you’ll see everything from small family rentals to luxury yachts gliding through the canal, sharing the space in an easy choreography.</p><figure><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-2-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-2-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move, photo 2" loading="lazy" decoding="async"></figure><p>For visitors, Dubai Marina is often a first stop. Not just for the boats or the beach, though both are easy to reach, but because it gives a close-up look at how Dubai works. It’s a district where you can check into a hotel, walk to a mall, have dinner by the water, without ever needing to step beyond Marina’s embrace, a combination that is not found everywhere. Everything feels designed to human scale, at least in relative terms, with over 7 kilometers of waterfront promenade encouraging walking rather than driving.</p><p>Hotels like the JW Marriott Hotel Marina offer a calm, well-located base that fits naturally into the district’s rhythm. With direct access to the promenade, understated design, and a few reliable dining spots, it’s a seamless fit for both business travelers and vacationers. And from its rooftop, you get a view that explains the whole Marina story: towers, boats, promenades, beach, and traffic all layered into a surprisingly coherent urban patchwork.</p><p>Marina’s popularity has also meant crowding, especially on weekends. It’s not unusual to see the walkways full, from late afternoon through dinner time, with strollers, joggers, and cyclists sharing the walkway. Still, energy is part of the draw. Even as new districts take shape nearby, like Bluewaters Island to the north, or Dubai Harbour just beyond, Dubai Marina holds its own for residents, travelers, and all those drawn back to Dubai’s shores.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=the-uae-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in The UAE Style</a>
-    <a class="btn btn--violet" href="../stories/dubai-opera-the-citys-most-unexpected-silence.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p><strong>It doesn</strong>’<strong>t take long to understand why Dubai Marina works. The boats, the skyline, the pace, it all falls into place with a kind of ease. It</strong>’<strong>s not the boldest part of the city, but it</strong>’<strong>s one of the places where everything feels in sync. This district shaped the rhythm of modern Dubai more than most realize, quietly embedding itself into the city</strong>’<strong>s everyday flow.</strong></p><p>When Dubai Marina first appeared in renderings in the late 1990s, the idea felt ambitious, even for a city known for thinking big. Rose from the desert sands, bordered by a seawall and a manmade canal system, Dubai Marina was always meant to be more than just a waterfront. The concept was to create a new kind of living in the region, a place where the city and the sea would meet naturally. Today, it’s hard to imagine Dubai without it.</p><p>Launched officially in 2003, the area was designed to bring urban life to the water’s edge, with residential towers, cafes, hotels, and boats all layered into one place. Inspired by Vancouver’s False Creek, Dubai Marina was developed as a full-scale waterfront district, pioneering high-density living by the water in the region. And despite initial skepticism, it worked, becoming a model for waterfront development across the region.</p><figure data-reveal-img><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-1-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-1-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move-1.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move, photo 1" loading="lazy" decoding="async"></figure><p>Over two decades later, Dubai Marina doesn’t try to impress with novelty anymore. Instead, it’s settled into its role as one of the city’s most lived-in districts. You’ll find residents walking along the promenade in the mornings, tourists hopping on boat tours, joggers weaving through crowds, and cafes serving flat whites with marina views that never get old. The appeal isn’t just in its flash, though there’s still plenty of that, but in the easy mix of city life and everyday routine. The feeling of being part of a real, breathing neighborhood sets it apart from the many developments that came after.</p><p>The architectural spread is wide: glass towers with wraparound balconies, older mid-rise blocks with a sturdier look, and a few standout newcomers trying to keep the skyline fresh. Some buildings offer sharp, minimalist designs; others reflect the experimental energy of the 2000s boom. Life here revolves around the water, and it shows. The marina is home to over 500 boats, with pontoons weaving through the entire district like quiet arteries. Most days, you’ll see everything from small family rentals to luxury yachts gliding through the canal, sharing the space in an easy choreography.</p><figure data-reveal-img><img src="../img/dubai-marina-the-waterfront-that-made-the-city-move-2-s.webp" srcset="../img/dubai-marina-the-waterfront-that-made-the-city-move-2-s.webp 720w, ../img/dubai-marina-the-waterfront-that-made-the-city-move-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="899" alt="Dubai Marina: The Waterfront That Made the City Move, photo 2" loading="lazy" decoding="async"></figure><p>For visitors, Dubai Marina is often a first stop. Not just for the boats or the beach, though both are easy to reach, but because it gives a close-up look at how Dubai works. It’s a district where you can check into a hotel, walk to a mall, have dinner by the water, without ever needing to step beyond Marina’s embrace, a combination that is not found everywhere. Everything feels designed to human scale, at least in relative terms, with over 7 kilometers of waterfront promenade encouraging walking rather than driving.</p><p>Hotels like the JW Marriott Hotel Marina offer a calm, well-located base that fits naturally into the district’s rhythm. With direct access to the promenade, understated design, and a few reliable dining spots, it’s a seamless fit for both business travelers and vacationers. And from its rooftop, you get a view that explains the whole Marina story: towers, boats, promenades, beach, and traffic all layered into a surprisingly coherent urban patchwork.</p><p>Marina’s popularity has also meant crowding, especially on weekends. It’s not unusual to see the walkways full, from late afternoon through dinner time, with strollers, joggers, and cyclists sharing the walkway. Still, energy is part of the draw. Even as new districts take shape nearby, like Bluewaters Island to the north, or Dubai Harbour just beyond, Dubai Marina holds its own for residents, travelers, and all those drawn back to Dubai’s shores.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=the-uae-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in The UAE Style</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/dewa-the-utility-that-built-modern-dubai-s.webp" srcset="../img/dewa-the-utility-that-built-modern-dubai-s.webp 720w, ../img/dewa-the-utility-that-built-modern-dubai.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dewa-the-utility-that-built-modern-dubai.html">DEWA: The Utility That Built Modern Dubai</a></h3>
-    <p class="card__text">The story of the organisation that keeps the lights on, the water flowing, and the city moving.</p>
-    <p class="card__meta">4 Aug 2026 · 3 min read</p>
+<a class="next" href="../stories/dubai-opera-the-citys-most-unexpected-silence.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/dubai-opera-the-citys-most-unexpected-silence-s.webp" srcset="../img/dubai-opera-the-citys-most-unexpected-silence-s.webp 720w, ../img/dubai-opera-the-citys-most-unexpected-silence.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Art</span>
+    <h2 class="next__title">Dubai Opera: The City’s Most Unexpected Silence</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp" srcset="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp 720w, ../img/dubai-duty-free-tennis-championships-a-february-ritual.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dubai-duty-free-tennis-championships-a-february-ritual.html">Dubai Duty Free Tennis Championships: A February Ritual</a></h3>
-    <p class="card__text">The annual event arrives with a rhythm of floodlit matches, unhurried hospitality, and the particular elegance that only tennis seems to sustain.</p>
-    <p class="card__meta">25 Feb 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/pets-in-dubai-a-very-organized-affair-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/pets-in-dubai-a-very-organized-affair.html">Pets in Dubai: A Very Organized Affair</a></h3>
-    <p class="card__text">Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, but the city will make sure you stay organized.</p>
-    <p class="card__meta">2 Feb 2026 · 3 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

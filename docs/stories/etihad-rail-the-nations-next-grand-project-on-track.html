@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Etihad Rail: The Nation’s Next Grand Project on Track — ALTĀR</title>
 <meta name="description" content="With flights temporarily suspended, the UAE turned to its still-emerging national railway, which brought more than 350 people home from the Saudi border and offered a glimpse of the network’s potential.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Etihad Rail: The Nation’s Next Grand Project on Track — ALTĀR">
 <meta property="og:description" content="With flights temporarily suspended, the UAE turned to its still-emerging national railway, which brought more than 350 people home from the Saudi border and offered a glimpse of the network’s potential.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:58">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a></div>
-    <h1 class="story__title">Etihad Rail: The Nation’s Next Grand Project on Track</h1>
-    <p class="story__excerpt">With flights temporarily suspended, the UAE turned to its still-emerging national railway, which brought more than 350 people home from the Saudi border and offered a glimpse of the network’s potential.</p>
-    <div class="story__meta">
-      <time datetime="2026-03-05">5 Mar 2026</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track.webp 1200w" sizes="100vw" width="1200" height="675" alt="Etihad Rail: The Nation’s Next Grand Project on Track" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=feels-like-home">Feels Like Home</a>
+      <h1 class="art-hero__title" data-lines>Etihad Rail: The Nation’s Next Grand Project on Track</h1>
+      <p class="lead">With flights temporarily suspended, the UAE turned to its still-emerging national railway, which brought more than 350 people home from the Saudi border and offered a glimpse of the network’s potential.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2026-03-05">5 March 2026</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track.webp 1200w" sizes="(min-width: 82rem) 82rem, 100vw" width="1200" height="675" alt="Etihad Rail: The Nation’s Next Grand Project on Track" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">In early 2026, something quietly revealing happened. With flights temporarily suspended, the UAE turned to its still-emerging national railway. Etihad Rail operated several special passenger services between the Saudi border and Abu Dhabi, bringing more than 350 people home. It was neither a grand launch nor part of the official timetable – simply trains doing what trains are meant to do. Yet the moment offered a glimpse of the network’s potential: a system ready to move people when it matters most.</p><p>The story of Etihad Rail began in 2009, when the UAE set out to build a national railway to move goods across the country more efficiently. The first operational section opened in 2016, stretching 264 kilometers between the Shah and Habshan gas fields and the port of Ruwais. These early trains hauled sulfur from inland facilities to the coast, reducing thousands of truck journeys along the highways.</p><p>It was a small start, but an important one. Freight railways rarely attract headlines, yet they form the backbone of many national economies. In the UAE, this first phase showed that a railway could fit naturally into the country’s logistics network.</p><figure><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-1-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-1-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track-1.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="1066" alt="Etihad Rail: The Nation’s Next Grand Project on Track, photo 1" loading="lazy" decoding="async"><figcaption>H.H. Sheikh Theyab bin Mohamed bin Zayed Al Nahyan and H.H. Sheikh Maktoum bin Mohammed bin Rashid Al Maktoum witness the connection of Abu Dhabi and Dubai with a direct railway, 2022</figcaption></figure><p>The next stage expanded that idea dramatically. Construction on Phase Two began in 2020, extending the line across the country. By 2023, the full freight network had reached about 900 kilometers, linking the Saudi border at Al Ghuweifat to Fujairah on the eastern coast and connecting ports, industrial zones, and logistics hubs across emirates.</p><p>The idea of passenger travel has been part of the project from the beginning, even if it arrives later in the story. Plans for the national passenger service promise to make travel between major cities much quicker. Passenger trains are designed to run at speeds of up to 200 km/h, cutting travel times significantly. A journey between Abu Dhabi and Dubai, for example, is expected to take about 57 minutes once services begin.</p><p>Economically, the network also strengthens the country’s internal connections. Faster and more predictable logistics help industries move goods more efficiently, from factories to ports and from ports to markets. Businesses benefit from shorter delivery times and more reliable supply chains, while exporters gain smoother access to shipping routes.</p><p>Tourism may also gain a new dimension. For visitors, trains offer a different rhythm of travel – a chance to move between landscapes without the pace of airports or highways. A journey across the UAE could mean watching the desert stretch past the window before arriving on the eastern coast or in the middle of a city.</p><figure><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-2-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-2-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="861" alt="Etihad Rail: The Nation’s Next Grand Project on Track, photo 2" loading="lazy" decoding="async"></figure><p>Today, freight services are already running regularly along the national railway. Passenger services are scheduled to launch in phases from 2026, forming the UAE’s first nationwide inter-city rail system connecting 11 cities and regions across all seven emirates. Stations have already been announced in locations including Mohamed bin Zayed City in Abu Dhabi, Jumeirah Golf Estates in Dubai, University City in Sharjah, and Al Hilal in Fujairah, alongside several new stops across the western region of Abu Dhabi. Each passenger train is expected to carry more than 400 travellers, with a mix of first-class, business, and economy seating.</p><p>There are also plans to extend the railway beyond the country’s borders. A major cross-border project known as Hafeet Rail is under development, linking Abu Dhabi with Sohar Port in Oman through a new line of roughly 238–303 kilometers. The connection is expected to support both passenger and freight travel and strengthen trade between the two countries.</p><p>Looking further ahead, the national railway could eventually become part of a wider Gulf rail network, connecting the UAE with neighbouring countries across the GCC. The special passenger run earlier this year offered a simple preview. A train leaving the Saudi border, arriving in Abu Dhabi, families stepping onto the platform greeted with flowers. Just a reminder that sometimes infrastructure shows its value in the most human moments.</p><p class="credit">Photo courtesy <a href="https://www.etihadrail.ae/en" target="_blank" rel="noopener">Etihad Rail</a></p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=feels-like-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in Feels Like Home</a>
-    <a class="btn btn--violet" href="../stories/dubai-duty-free-tennis-championships-a-february-ritual.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">In early 2026, something quietly revealing happened. With flights temporarily suspended, the UAE turned to its still-emerging national railway. Etihad Rail operated several special passenger services between the Saudi border and Abu Dhabi, bringing more than 350 people home. It was neither a grand launch nor part of the official timetable – simply trains doing what trains are meant to do. Yet the moment offered a glimpse of the network’s potential: a system ready to move people when it matters most.</p><p>The story of Etihad Rail began in 2009, when the UAE set out to build a national railway to move goods across the country more efficiently. The first operational section opened in 2016, stretching 264 kilometers between the Shah and Habshan gas fields and the port of Ruwais. These early trains hauled sulfur from inland facilities to the coast, reducing thousands of truck journeys along the highways.</p><p>It was a small start, but an important one. Freight railways rarely attract headlines, yet they form the backbone of many national economies. In the UAE, this first phase showed that a railway could fit naturally into the country’s logistics network.</p><figure data-reveal-img><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-1-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-1-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track-1.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="1066" alt="Etihad Rail: The Nation’s Next Grand Project on Track, photo 1" loading="lazy" decoding="async"><figcaption>H.H. Sheikh Theyab bin Mohamed bin Zayed Al Nahyan and H.H. Sheikh Maktoum bin Mohammed bin Rashid Al Maktoum witness the connection of Abu Dhabi and Dubai with a direct railway, 2022</figcaption></figure><p>The next stage expanded that idea dramatically. Construction on Phase Two began in 2020, extending the line across the country. By 2023, the full freight network had reached about 900 kilometers, linking the Saudi border at Al Ghuweifat to Fujairah on the eastern coast and connecting ports, industrial zones, and logistics hubs across emirates.</p><p>The idea of passenger travel has been part of the project from the beginning, even if it arrives later in the story. Plans for the national passenger service promise to make travel between major cities much quicker. Passenger trains are designed to run at speeds of up to 200 km/h, cutting travel times significantly. A journey between Abu Dhabi and Dubai, for example, is expected to take about 57 minutes once services begin.</p><p>Economically, the network also strengthens the country’s internal connections. Faster and more predictable logistics help industries move goods more efficiently, from factories to ports and from ports to markets. Businesses benefit from shorter delivery times and more reliable supply chains, while exporters gain smoother access to shipping routes.</p><p>Tourism may also gain a new dimension. For visitors, trains offer a different rhythm of travel – a chance to move between landscapes without the pace of airports or highways. A journey across the UAE could mean watching the desert stretch past the window before arriving on the eastern coast or in the middle of a city.</p><figure data-reveal-img><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-2-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-2-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="861" alt="Etihad Rail: The Nation’s Next Grand Project on Track, photo 2" loading="lazy" decoding="async"></figure><p>Today, freight services are already running regularly along the national railway. Passenger services are scheduled to launch in phases from 2026, forming the UAE’s first nationwide inter-city rail system connecting 11 cities and regions across all seven emirates. Stations have already been announced in locations including Mohamed bin Zayed City in Abu Dhabi, Jumeirah Golf Estates in Dubai, University City in Sharjah, and Al Hilal in Fujairah, alongside several new stops across the western region of Abu Dhabi. Each passenger train is expected to carry more than 400 travellers, with a mix of first-class, business, and economy seating.</p><p>There are also plans to extend the railway beyond the country’s borders. A major cross-border project known as Hafeet Rail is under development, linking Abu Dhabi with Sohar Port in Oman through a new line of roughly 238–303 kilometers. The connection is expected to support both passenger and freight travel and strengthen trade between the two countries.</p><p>Looking further ahead, the national railway could eventually become part of a wider Gulf rail network, connecting the UAE with neighbouring countries across the GCC. The special passenger run earlier this year offered a simple preview. A train leaving the Saudi border, arriving in Abu Dhabi, families stepping onto the platform greeted with flowers. Just a reminder that sometimes infrastructure shows its value in the most human moments.</p><p class="credit">Photo courtesy <a href="https://www.etihadrail.ae/en" target="_blank" rel="noopener">Etihad Rail</a></p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=feels-like-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in Feels Like Home</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/why-dubai-mall-still-matters-s.webp" srcset="../img/why-dubai-mall-still-matters-s.webp 720w, ../img/why-dubai-mall-still-matters.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/why-dubai-mall-still-matters.html">Why Dubai Mall Still Matters</a></h3>
-    <p class="card__text">Dubai has no shortage of malls. Yet almost 18 years after opening, this one remains difficult to replace.</p>
-    <p class="card__meta">16 Sep 2026 · 2 min read</p>
+<a class="next" href="../stories/dubai-duty-free-tennis-championships-a-february-ritual.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp" srcset="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp 720w, ../img/dubai-duty-free-tennis-championships-a-february-ritual.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · The UAE Style</span>
+    <h2 class="next__title">Dubai Duty Free Tennis Championships: A February Ritual</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp" srcset="../img/uae-mangroves-the-forests-that-shouldnt-be-here-s.webp 720w, ../img/uae-mangroves-the-forests-that-shouldnt-be-here.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/uae-mangroves-the-forests-that-shouldnt-be-here.html">UAE Mangroves: The Forests That Shouldn’t Be Here</a></h3>
-    <p class="card__text">Head to the coast, get into a kayak, and within minutes you can find yourself paddling between trees growing directly out of salt water.</p>
-    <p class="card__meta">10 Aug 2026 · 4 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/coca-cola-arena-the-pulse-of-all-things-live-s.webp" srcset="../img/coca-cola-arena-the-pulse-of-all-things-live-s.webp 720w, ../img/coca-cola-arena-the-pulse-of-all-things-live.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/coca-cola-arena-the-pulse-of-all-things-live.html">Coca-Cola Arena: The Pulse of All Things Live</a></h3>
-    <p class="card__text">Some buildings are built to be looked at. This one was built to be heard.</p>
-    <p class="card__meta">10 Jun 2026 · 3 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

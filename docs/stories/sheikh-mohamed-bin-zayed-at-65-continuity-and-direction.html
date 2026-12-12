@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Sheikh Mohamed bin Zayed at 65 – Continuity and Direction — ALTĀR</title>
 <meta name="description" content="His Highness Sheikh Mohamed bin Zayed Al Nahyan – President of the United Arab Emirates and Ruler of Abu Dhabi – turns 65 on 11 March 2026.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction — ALTĀR">
 <meta property="og:description" content="His Highness Sheikh Mohamed bin Zayed Al Nahyan – President of the United Arab Emirates and Ruler of Abu Dhabi – turns 65 on 11 March 2026.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:12">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a></div>
-    <h1 class="story__title">Sheikh Mohamed bin Zayed at 65 – Continuity and Direction</h1>
-    
-    <div class="story__meta">
-      <time datetime="2026-03-10">10 Mar 2026</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction.webp 1600w" sizes="100vw" width="1600" height="899" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=celebration">Celebration</a>
+      <h1 class="art-hero__title" data-lines>Sheikh Mohamed bin Zayed at 65 – Continuity and Direction</h1>
+      <p class="lead">His Highness Sheikh Mohamed bin Zayed Al Nahyan – President of the United Arab Emirates and Ruler of Abu Dhabi – turns 65 on 11 March 2026.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2026-03-10">10 March 2026</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="899" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">His Highness Sheikh Mohamed bin Zayed Al Nahyan – President of the United Arab Emirates and Ruler of Abu Dhabi – turns 65 on 11 March 2026.</p><p>Sheikh Mohamed belongs to a generation that witnessed the UAE being imagined into existence. Born in Al Ain in 1961, he grew up alongside a young federation still defining itself. The story of his life runs parallel to the story of the country – unfolding in steady chapters rather than dramatic turns.</p><p>Those who trace his early years often point to Sandhurst, to military training, to discipline. But beyond the formal references lies something simpler – a preference for structure. His instincts were shaped in environments where preparation mattered more than applause. That mindset did not remain confined to the barracks. It gradually found expression in the way institutions were built and strengthened.</p><p>It was therefore natural that much of his early public work centred on security and state capacity. Long before the presidency, he was already operating at the core of national planning – modernising defense capabilities, reinforcing systems, thinking in terms of durability rather than display.</p><figure><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="899" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction, photo 1" loading="lazy" decoding="async"></figure><p>That steady involvement evolved into formal responsibility. By 1993, he had become Chief of Staff of the UAE Armed Forces. In 2004, he was appointed Crown Prince of Abu Dhabi, and a year later he assumed the role of Deputy Supreme Commander of the Armed Forces. These promotions placed him at the centre of strategic continuity – linking defense, governance, and long-term planning.</p><p>As the years progressed, so did the scope of his role. When President Sheikh Khalifa bin Zayed’s health declined in 2014, Sheikh Mohamed increasingly carried the weight of federal decision-making. By the time he formally became Ruler of Abu Dhabi and President of the United Arab Emirates in May 2022, the transition felt measured and seamless – an extension of responsibilities he had already been exercising.</p><p>And yet, even as security remained foundational, it was never the only thread. Running parallel was a broader economic transformation. Over the past two decades, the UAE’s landscape has stretched far beyond its traditional foundations. Technology, logistics, clean energy, sovereign investment, global partnerships – these became part of a deliberate expansion. Diversification was not reactive. It was anticipatory, designed to prepare the country for shifts before they arrived.</p><figure><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2.webp 1560w" sizes="(min-width: 60rem) 56rem, 100vw" width="1560" height="878" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction, photo 2" loading="lazy" decoding="async"></figure><p>So when he assumed the presidency in 2022, the UAE leaned further into its role as a connector: signing economic agreements across continents, hosting dialogues built on trust, positioning itself as a place where conversations can happen. Influence continued to be exercised quietly – through access, alignment, and long-term credibility rather than volume.</p><p>There is also an increasingly human layer to this phase. Initiatives centred around family life, social cohesion, and long-term well-being reflect a leadership style that measures progress in stability at home. The idea remains consistent – a strong country rests on strong households, on opportunity that feels tangible, on institutions that outlast personalities.</p><p>It would be easy to describe Sheikh Mohamed bin Zayed in terms of rank or authority. President. Ruler. Supreme Commander. But those titles alone do not explain his imprint. The UAE’s political structure is collective by design, built on coordination among seven emirates. Leadership, in this context, is about harmonising. The role resembles a centre of gravity – holding systems in balance while allowing them to move.</p><p>At 65, the defining quality of his tenure appears to be continuity. No abrupt swings. No dramatic rebranding. Instead, persistent forward motion – security reinforced, markets expanded, alliances cultivated, energy strategies recalibrated for a different era. The changes have been substantial, yet the manner has remained measured.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=celebration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in Celebration</a>
-    <a class="btn btn--violet" href="../stories/etihad-rail-the-nations-next-grand-project-on-track.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">His Highness Sheikh Mohamed bin Zayed Al Nahyan – President of the United Arab Emirates and Ruler of Abu Dhabi – turns 65 on 11 March 2026.</p><p>Sheikh Mohamed belongs to a generation that witnessed the UAE being imagined into existence. Born in Al Ain in 1961, he grew up alongside a young federation still defining itself. The story of his life runs parallel to the story of the country – unfolding in steady chapters rather than dramatic turns.</p><p>Those who trace his early years often point to Sandhurst, to military training, to discipline. But beyond the formal references lies something simpler – a preference for structure. His instincts were shaped in environments where preparation mattered more than applause. That mindset did not remain confined to the barracks. It gradually found expression in the way institutions were built and strengthened.</p><p>It was therefore natural that much of his early public work centred on security and state capacity. Long before the presidency, he was already operating at the core of national planning – modernising defense capabilities, reinforcing systems, thinking in terms of durability rather than display.</p><figure data-reveal-img><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-1.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="899" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction, photo 1" loading="lazy" decoding="async"></figure><p>That steady involvement evolved into formal responsibility. By 1993, he had become Chief of Staff of the UAE Armed Forces. In 2004, he was appointed Crown Prince of Abu Dhabi, and a year later he assumed the role of Deputy Supreme Commander of the Armed Forces. These promotions placed him at the centre of strategic continuity – linking defense, governance, and long-term planning.</p><p>As the years progressed, so did the scope of his role. When President Sheikh Khalifa bin Zayed’s health declined in 2014, Sheikh Mohamed increasingly carried the weight of federal decision-making. By the time he formally became Ruler of Abu Dhabi and President of the United Arab Emirates in May 2022, the transition felt measured and seamless – an extension of responsibilities he had already been exercising.</p><p>And yet, even as security remained foundational, it was never the only thread. Running parallel was a broader economic transformation. Over the past two decades, the UAE’s landscape has stretched far beyond its traditional foundations. Technology, logistics, clean energy, sovereign investment, global partnerships – these became part of a deliberate expansion. Diversification was not reactive. It was anticipatory, designed to prepare the country for shifts before they arrived.</p><figure data-reveal-img><img src="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2-s.webp" srcset="../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2-s.webp 720w, ../img/sheikh-mohamed-bin-zayed-at-65-continuity-and-direction-2.webp 1560w" sizes="(min-width: 64rem) 62rem, 100vw" width="1560" height="878" alt="Sheikh Mohamed bin Zayed at 65 – Continuity and Direction, photo 2" loading="lazy" decoding="async"></figure><p>So when he assumed the presidency in 2022, the UAE leaned further into its role as a connector: signing economic agreements across continents, hosting dialogues built on trust, positioning itself as a place where conversations can happen. Influence continued to be exercised quietly – through access, alignment, and long-term credibility rather than volume.</p><p>There is also an increasingly human layer to this phase. Initiatives centred around family life, social cohesion, and long-term well-being reflect a leadership style that measures progress in stability at home. The idea remains consistent – a strong country rests on strong households, on opportunity that feels tangible, on institutions that outlast personalities.</p><p>It would be easy to describe Sheikh Mohamed bin Zayed in terms of rank or authority. President. Ruler. Supreme Commander. But those titles alone do not explain his imprint. The UAE’s political structure is collective by design, built on coordination among seven emirates. Leadership, in this context, is about harmonising. The role resembles a centre of gravity – holding systems in balance while allowing them to move.</p><p>At 65, the defining quality of his tenure appears to be continuity. No abrupt swings. No dramatic rebranding. Instead, persistent forward motion – security reinforced, markets expanded, alliances cultivated, energy strategies recalibrated for a different era. The changes have been substantial, yet the manner has remained measured.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=celebration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in Celebration</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp" srcset="../img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins-s.webp 720w, ../img/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:12">Celebration</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/eid-al-fitr-when-the-fast-ends-and-the-celebration-begins.html">Eid al-Fitr: When the Fast Ends and the Celebration Begins</a></h3>
-    <p class="card__text">One of the most joyful and meaningful moments of the year arrives at the end of Ramadan, the sacred month of fasting, reflection, and spiritual discipline.</p>
-    <p class="card__meta">18 Mar 2026 · 2 min read</p>
+<a class="next" href="../stories/etihad-rail-the-nations-next-grand-project-on-track.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp" srcset="../img/etihad-rail-the-nations-next-grand-project-on-track-s.webp 720w, ../img/etihad-rail-the-nations-next-grand-project-on-track.webp 1200w" sizes="100vw" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Feels Like Home</span>
+    <h2 class="next__title">Etihad Rail: The Nation’s Next Grand Project on Track</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/dubais-new-years-eve-fireworks-and-festive-vibes-s.webp" srcset="../img/dubais-new-years-eve-fireworks-and-festive-vibes-s.webp 720w, ../img/dubais-new-years-eve-fireworks-and-festive-vibes.webp 1511w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1511" height="850" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:12">Celebration</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dubais-new-years-eve-fireworks-and-festive-vibes.html">Dubai’s New Year’s Eve: Fireworks and Festive Vibes</a></h3>
-    <p class="card__text">Late December evenings are cool and comfortable. Just remember – if you go out on New Year’s Eve, be prepared to stay out.</p>
-    <p class="card__meta">26 Dec 2025 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/why-dubai-mall-still-matters-s.webp" srcset="../img/why-dubai-mall-still-matters-s.webp 720w, ../img/why-dubai-mall-still-matters.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/why-dubai-mall-still-matters.html">Why Dubai Mall Still Matters</a></h3>
-    <p class="card__text">Dubai has no shortage of malls. Yet almost 18 years after opening, this one remains difficult to replace.</p>
-    <p class="card__meta">16 Sep 2026 · 2 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

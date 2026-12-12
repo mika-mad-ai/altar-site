@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>How Dubai Makes Exercise Feel Normal — ALTĀR</title>
 <meta name="description" content="The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="How Dubai Makes Exercise Feel Normal — ALTĀR">
 <meta property="og:description" content="The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:195">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div>
-    <h1 class="story__title">How Dubai Makes Exercise Feel Normal</h1>
-    <p class="story__excerpt">The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.</p>
-    <div class="story__meta">
-      <time datetime="2026-06-22">22 Jun 2026</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=health">Health</a>
+      <h1 class="art-hero__title" data-lines>How Dubai Makes Exercise Feel Normal</h1>
+      <p class="lead">The infrastructure, culture, and everyday habits behind Dubai’s fitness obsession.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2026-06-22">22 June 2026</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/how-dubai-makes-exercise-feel-normal-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">That may be one of Dubai’s most overlooked achievements, but after spending enough time here, the pattern becomes difficult to ignore. People move. Not just in gyms. Not just during organised sporting events. Almost everywhere.</p><p>Show up at Kite Beach early in the morning and you will see it immediately. Some people are running along the waterfront. Others are cycling. Groups gather for boot camps. Someone is stretching. Someone is paddleboarding. Someone is doing pull-ups on the outdoor gym equipment. And then there is always that one person with a kettlebell, somehow already halfway through a workout. What makes this interesting is that much of it feels remarkably ordinary. Nobody appears to be training for the Olympics. They are simply exercising because the environment makes it easy.</p><p>The city has spent years building health and fitness directly into daily life. In many residential communities, a gym is no longer considered an amenity but an expectation. Apartment buildings, townhouse developments, master-planned communities, office towers, and hotels routinely include fitness facilities, swimming pools, running tracks, sports courts, or wellness spaces. And when a gym is downstairs rather than twenty minutes away, excuses become harder to make.</p><figure><img src="../img/how-dubai-makes-exercise-feel-normal-1-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-1-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal-1.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal, photo 1" loading="lazy" decoding="async"></figure><p>The same thinking appears across the city. Kite Beach offers kilometres of running and cycling paths. The Jumeirah waterfront includes a scenic running track stretching roughly 14 kilometers along the coastline. Parks such as Zabeel, Safa, and Mushrif incorporate dedicated exercise infrastructure, while cycling networks continue to expand throughout Dubai. Recent figures indicate the city now has more than 600 kilometers of cycling tracks.</p><p>Since 2017, the Dubai Fitness Challenge has encouraged residents to complete 30 minutes of exercise for 30 consecutive days. What began as a public initiative has grown into one of the city’s defining annual events. In 2025 alone, more than 3 million participants took part across runs, rides, classes, sports events, and community activities.</p><p>The flagship events are particularly revealing. During Dubai Run, Sheikh Zayed Road — normally one of the busiest highways in the country — is transformed into a giant running track. In 2025, more than 300,000 people participated, turning the city centre into something closer to a community festival. Cyclists receive similar treatment. During Dubai Ride, thousands of riders take over major sections of Sheikh Zayed Road, enjoying a perspective of the city usually reserved for motorists.</p><figure><img src="../img/how-dubai-makes-exercise-feel-normal-2-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-2-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal, photo 2" loading="lazy" decoding="async"></figure><p>Then there is perhaps the most Dubai solution imaginable: the Mallathon. When summer temperatures make outdoor exercise difficult, the city simply moves fitness indoors. Introduced in 2025 and expanded further in 2026, the initiative transforms shopping malls into morning walking and running tracks. Tens of thousands have already participated, with the first edition attracting more than 40,000 people and even setting a Guinness World Record.</p><p>There are cultural influences as well. A significant portion of Dubai’s population comes from Muslim cultures where alcohol consumption is avoided. At the same time, many expatriates arrive from countries where active lifestyles are the norm. Europeans, in particular, often bring strong habits around cycling, running, swimming, and recreational sport. Put these influences together and you end up with a city where physical activity is one of the main ways people socialise.</p><p>Of course, nobody is forced to exercise. Plenty of people still prefer brunches to burpees and beach clubs to bicycles. But the city gently nudges people in a healthier direction. The infrastructure is there. The events are there. The communities are there. All you really need to do is show up. And if you arrive at Kite Beach at sunrise, chances are that guy with the kettlebell will already be waiting.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in Health</a>
-    <a class="btn btn--violet" href="../stories/air-arabia-how-sharjah-democratized-the-skies.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">That may be one of Dubai’s most overlooked achievements, but after spending enough time here, the pattern becomes difficult to ignore. People move. Not just in gyms. Not just during organised sporting events. Almost everywhere.</p><p>Show up at Kite Beach early in the morning and you will see it immediately. Some people are running along the waterfront. Others are cycling. Groups gather for boot camps. Someone is stretching. Someone is paddleboarding. Someone is doing pull-ups on the outdoor gym equipment. And then there is always that one person with a kettlebell, somehow already halfway through a workout. What makes this interesting is that much of it feels remarkably ordinary. Nobody appears to be training for the Olympics. They are simply exercising because the environment makes it easy.</p><p>The city has spent years building health and fitness directly into daily life. In many residential communities, a gym is no longer considered an amenity but an expectation. Apartment buildings, townhouse developments, master-planned communities, office towers, and hotels routinely include fitness facilities, swimming pools, running tracks, sports courts, or wellness spaces. And when a gym is downstairs rather than twenty minutes away, excuses become harder to make.</p><figure data-reveal-img><img src="../img/how-dubai-makes-exercise-feel-normal-1-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-1-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal-1.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal, photo 1" loading="lazy" decoding="async"></figure><p>The same thinking appears across the city. Kite Beach offers kilometres of running and cycling paths. The Jumeirah waterfront includes a scenic running track stretching roughly 14 kilometers along the coastline. Parks such as Zabeel, Safa, and Mushrif incorporate dedicated exercise infrastructure, while cycling networks continue to expand throughout Dubai. Recent figures indicate the city now has more than 600 kilometers of cycling tracks.</p><p>Since 2017, the Dubai Fitness Challenge has encouraged residents to complete 30 minutes of exercise for 30 consecutive days. What began as a public initiative has grown into one of the city’s defining annual events. In 2025 alone, more than 3 million participants took part across runs, rides, classes, sports events, and community activities.</p><p>The flagship events are particularly revealing. During Dubai Run, Sheikh Zayed Road — normally one of the busiest highways in the country — is transformed into a giant running track. In 2025, more than 300,000 people participated, turning the city centre into something closer to a community festival. Cyclists receive similar treatment. During Dubai Ride, thousands of riders take over major sections of Sheikh Zayed Road, enjoying a perspective of the city usually reserved for motorists.</p><figure data-reveal-img><img src="../img/how-dubai-makes-exercise-feel-normal-2-s.webp" srcset="../img/how-dubai-makes-exercise-feel-normal-2-s.webp 720w, ../img/how-dubai-makes-exercise-feel-normal-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="899" alt="How Dubai Makes Exercise Feel Normal, photo 2" loading="lazy" decoding="async"></figure><p>Then there is perhaps the most Dubai solution imaginable: the Mallathon. When summer temperatures make outdoor exercise difficult, the city simply moves fitness indoors. Introduced in 2025 and expanded further in 2026, the initiative transforms shopping malls into morning walking and running tracks. Tens of thousands have already participated, with the first edition attracting more than 40,000 people and even setting a Guinness World Record.</p><p>There are cultural influences as well. A significant portion of Dubai’s population comes from Muslim cultures where alcohol consumption is avoided. At the same time, many expatriates arrive from countries where active lifestyles are the norm. Europeans, in particular, often bring strong habits around cycling, running, swimming, and recreational sport. Put these influences together and you end up with a city where physical activity is one of the main ways people socialise.</p><p>Of course, nobody is forced to exercise. Plenty of people still prefer brunches to burpees and beach clubs to bicycles. But the city gently nudges people in a healthier direction. The infrastructure is there. The events are there. The communities are there. All you really need to do is show up. And if you arrive at Kite Beach at sunrise, chances are that guy with the kettlebell will already be waiting.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in Health</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/dubais-landmark-hospitals-the-infrastructure-of-care-s.webp" srcset="../img/dubais-landmark-hospitals-the-infrastructure-of-care-s.webp 720w, ../img/dubais-landmark-hospitals-the-infrastructure-of-care.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:195">Health</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dubais-landmark-hospitals-the-infrastructure-of-care.html">Dubai’s Landmark Hospitals: The Infrastructure of Care</a></h3>
-    <p class="card__text">Long before AI diagnostics became part of the city’s global image, there were hospitals quietly carrying a different kind of responsibility.</p>
-    <p class="card__meta">21 May 2026 · 3 min read</p>
+<a class="next" href="../stories/air-arabia-how-sharjah-democratized-the-skies.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/air-arabia-how-sharjah-democratized-the-skies-s.webp" srcset="../img/air-arabia-how-sharjah-democratized-the-skies-s.webp 720w, ../img/air-arabia-how-sharjah-democratized-the-skies.webp 1600w" sizes="100vw" width="1600" height="899" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Business</span>
+    <h2 class="next__title">Air Arabia: How Sharjah Democratized the Skies</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/dubai-healthcare-city-the-neighborhood-that-heals-s.webp" srcset="../img/dubai-healthcare-city-the-neighborhood-that-heals-s.webp 720w, ../img/dubai-healthcare-city-the-neighborhood-that-heals.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:195">Health</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dubai-healthcare-city-the-neighborhood-that-heals.html">Dubai Healthcare City: The Neighborhood That Heals</a></h3>
-    <p class="card__text">A district that reflects a broader Dubai wellbeing focus – an idea that healthcare should not feel disconnected from daily life.</p>
-    <p class="card__meta">19 May 2026 · 2 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/why-dubai-mall-still-matters-s.webp" srcset="../img/why-dubai-mall-still-matters-s.webp 720w, ../img/why-dubai-mall-still-matters.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="899" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:58">Feels Like Home</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/why-dubai-mall-still-matters.html">Why Dubai Mall Still Matters</a></h3>
-    <p class="card__text">Dubai has no shortage of malls. Yet almost 18 years after opening, this one remains difficult to replace.</p>
-    <p class="card__meta">16 Sep 2026 · 2 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

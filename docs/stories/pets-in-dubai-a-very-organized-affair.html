@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('altar-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <title>Pets in Dubai: A Very Organized Affair — ALTĀR</title>
 <meta name="description" content="Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, but the city will make sure you stay organized.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1247">
+<meta name="theme-color" content="#141110">
 <meta property="og:title" content="Pets in Dubai: A Very Organized Affair — ALTĀR">
 <meta property="og:description" content="Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, but the city will make sure you stay organized.">
 <meta property="og:type" content="website">
@@ -14,107 +15,98 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<script src="../app.js" type="module"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../app.js" defer></script>
 </head>
-<body class="page">
-<a class="sr-only" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#topics">Topics</a><a href="../locations.html">Locations</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-    <a class="btn" href="../index.html#subscribe">Subscribe</a>
-    <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span></span></button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <nav class="nav" aria-label="Main"><a href="../stories.html">Stories</a><a href="../index.html#worlds">Worlds</a><a href="../index.html#tv">ALTĀR TV</a><a href="../locations.html">Locations</a><a href="../index.html#partner">Partner with us</a></nav>
+    <a class="btn sub" href="#subscribe">Subscribe</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-    <button class="menu__close" type="button" data-close aria-label="Close menu">×</button>
+    <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
+    <button class="menu-btn" type="button" data-close>Close <i></i></button>
   </div>
   <div class="menu__body">
-    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#topics">Topics</a></li><li style="--i:2"><a href="../locations.html">Locations</a></li><li style="--i:3"><a href="../index.html#about">About</a></li><li style="--i:4"><a href="../index.html#contact">Contact</a></li></ul>
-    <div><p class="menu__label">Browse by topic</p><div class="menu__topics"><a class="chip chip--solid" style="--h:235" href="../stories.html?topic=travel">Travel</a><a class="chip chip--solid" style="--h:335" href="../stories.html?topic=art">Art</a><a class="chip chip--solid" style="--h:279" href="../stories.html?topic=business">Business</a><a class="chip chip--solid" style="--h:38" href="../stories.html?topic=food">Food</a><a class="chip chip--solid" style="--h:88" href="../stories.html?topic=the-worlds-best">The World’s Best</a><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a><a class="chip chip--solid" style="--h:12" href="../stories.html?topic=celebration">Celebration</a><a class="chip chip--solid" style="--h:58" href="../stories.html?topic=feels-like-home">Feels Like Home</a><a class="chip chip--solid" style="--h:305" href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a class="chip chip--solid" style="--h:195" href="../stories.html?topic=health">Health</a></div></div>
-    <a class="btn" href="../index.html#subscribe">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="menu__main"><li style="--i:0"><a href="../stories.html">Stories</a></li><li style="--i:1"><a href="../index.html#worlds">Worlds</a></li><li style="--i:2"><a href="../index.html#tv">ALTĀR TV</a></li><li style="--i:3"><a href="../locations.html">Locations</a></li><li style="--i:4"><a href="../index.html#partner">Partner with us</a></li></ul>
+    <div class="menu__topics" aria-label="Topics"><a href="../stories.html?topic=travel">Travel</a><a href="../stories.html?topic=art">Art</a><a href="../stories.html?topic=business">Business</a><a href="../stories.html?topic=food">Food</a><a href="../stories.html?topic=the-worlds-best">The World’s Best</a><a href="../stories.html?topic=the-uae-style">The UAE Style</a><a href="../stories.html?topic=celebration">Celebration</a><a href="../stories.html?topic=feels-like-home">Feels Like Home</a><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a><a href="../stories.html?topic=health">Health</a></div>
+    <div class="menu__foot"><a class="btn btn--copper" href="#subscribe" data-close>Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">@altar.ae <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
-</dialog>
+</div>
 <main id="main">
 
 <div class="progress" aria-hidden="true"></div>
-<article style="--h:160">
-  <header class="wrap story__head">
-    <div class="story__chips"><a class="chip chip--solid" style="--h:160" href="../stories.html?topic=the-uae-style">The UAE Style</a></div>
-    <h1 class="story__title">Pets in Dubai: A Very Organized Affair</h1>
-    
-    <div class="story__meta">
-      <time datetime="2026-02-02">2 Feb 2026</time><span>3 min read</span>
-      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+<article>
+  <header class="art-hero">
+    <div class="art-hero__media" data-parallax><img src="../img/pets-in-dubai-a-very-organized-affair-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair.webp 1600w" sizes="100vw" width="1600" height="900" alt="Pets in Dubai: A Very Organized Affair" fetchpriority="high"></div>
+    <div class="wrap art-hero__body">
+      <a class="kicker" href="../stories.html?topic=the-uae-style">The UAE Style</a>
+      <h1 class="art-hero__title" data-lines>Pets in Dubai: A Very Organized Affair</h1>
+      <p class="lead">Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, but the city will make sure you stay organized.</p>
+      <div class="art-hero__foot meta">
+        <time datetime="2026-02-02">2 February 2026</time><span>3 min read</span>
+        <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      </div>
     </div>
   </header>
-  <div class="story__cover"><img src="../img/pets-in-dubai-a-very-organized-affair-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair.webp 1600w" sizes="(min-width: 82rem) 82rem, 100vw" width="1600" height="900" alt="Pets in Dubai: A Very Organized Affair" fetchpriority="high"></div>
-  <div class="prose">
-    <p class="lede">Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, and you’ll love it, but the city will make sure you stay organized, hydrated, and financially humble. The real costs aren’t food and toys, but paperwork, premium-priced healthcare and grooming, and travel rules that can turn a simple weekend away into a small logistics project.</p><p>Start with the official side, because Dubai does not do casual pet ownership. Pets are expected to be microchipped and registered with Dubai Municipality, and local guides consistently cite a baseline structure that looks deceptively cheap on paper – around AED 10 for registration, AED 50 for microchipping at municipality centres, plus a knowledge and innovation fee that’s commonly listed as AED 20. Private clinics, of course, can charge more, because “convenience” is Dubai’s most reliable upsell. And yes, in practice it’s commonly treated as an annual admin rhythm tied to keeping vaccinations current.</p><p>Vaccinations are where the sensible part begins. If you ever plan to travel with your pet, MOCCAE rules are your anchor – rabies is mandatory, and there are core vaccine requirements for dogs and cats. The “pet passport” people mention in the UAE is usually not a single magic booklet – it’s a folder of proof: microchip number that matches everything, vaccination records, health certificates, and permits depending on the direction you’re travelling.</p><figure><img src="../img/pets-in-dubai-a-very-organized-affair-1-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-1-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair-1.webp 1405w" sizes="(min-width: 60rem) 56rem, 100vw" width="1405" height="937" alt="Pets in Dubai: A Very Organized Affair, photo 1" loading="lazy" decoding="async"></figure><p>Then comes the honest Dubai pricing reality. Routine vet consults are frequently quoted in the AED 100–250 range, with vaccinations and add-ons varying by clinic and package. Procedures like neutering/spaying can jump quickly depending on size and clinic, and published clinic price lists show how wide that spread can be. Emergency care is where you learn two lessons at once: first, that after-hours surcharges exist; second, that you’ll pay them without negotiating because you love your animal more than your budget. If your pet needs narrow specialists – dermatology, orthopaedics, dentistry – the cost curve rises fast, mainly because Dubai is efficient and advanced about pet medicine, and that competence has a price tag.</p><p>Grooming here is mostly about weather adaptation. The combination of heat, dust, and indoor AC makes coat and skin care feel more like basic operations. Dubai grooming menus commonly start around the high hundreds for smaller, simpler jobs and climb with size, coat complexity, and whether you want the full spa performance. Published pricing lists and guides show basic-to-full grooming ranges that can span from the mid-hundreds into “this is a subscription now” territory.</p><figure><img src="../img/pets-in-dubai-a-very-organized-affair-2-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-2-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair-2.webp 1600w" sizes="(min-width: 60rem) 56rem, 100vw" width="1600" height="1068" alt="Pets in Dubai: A Very Organized Affair, photo 2" loading="lazy" decoding="async"></figure><p>Now, the part that surprises newcomers: pet-friendly Dubai is real, but it’s not universal. It’s a patchwork. Certain communities are more tolerant, and you’ll see familiar names repeated in pet-friendly area conversations, but the decisive rules are often at building level – weight limits, breed restrictions, lift etiquette, and whether security will suddenly become passionate about policy on a Tuesday evening. And outside your building, the city’s hidden rules are not that hidden – they’re simply strict. Dogs are generally not allowed in many public parks and beaches, and off-leash is essentially a no unless you’re inside a clearly designated, enclosed dog zone. That’s why Dubai dog parks matter so much: they’re the legal off-leash solution.</p><p>Travel is where pet ownership stops being emotional and becomes administrative. For bringing pets into the UAE, MOCCAE’s import-permit process and vaccination requirements are the starting point, and noncompliance can mean rejection at the owner’s expense. Flying out of Dubai adds an airline layer. Emirates’ own guidance makes it clear that pets can travel as excess baggage in the aircraft hold with size limits that trigger cargo handling, and it generally does not position pets as a standard in-cabin option beyond service animals. Etihad, on the other hand, explicitly allows small cats and dogs on flights to and from Abu Dhabi – with advance notice and document submission timelines – which is why some Dubai residents quietly become Abu Dhabi flyers when they want cabin travel for a small pet.</p><p>So yes, it costs real money to keep a pet in Dubai, and the biggest expense isn’t always the vet bill – it’s the ongoing cost of doing things properly. The upside is that once you learn the system, it becomes routine.</p>
-  </div>
-  <div class="story__end">
-    <a class="more" href="../stories.html?topic=the-uae-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> More in The UAE Style</a>
-    <a class="btn btn--violet" href="../stories/istanbul-where-empires-meet-the-sea.html">Next story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="article">
+    <div class="prose"><p class="lede">Keeping a pet in Dubai is a bit like owning a convertible in August – you absolutely can, and you’ll love it, but the city will make sure you stay organized, hydrated, and financially humble. The real costs aren’t food and toys, but paperwork, premium-priced healthcare and grooming, and travel rules that can turn a simple weekend away into a small logistics project.</p><p>Start with the official side, because Dubai does not do casual pet ownership. Pets are expected to be microchipped and registered with Dubai Municipality, and local guides consistently cite a baseline structure that looks deceptively cheap on paper – around AED 10 for registration, AED 50 for microchipping at municipality centres, plus a knowledge and innovation fee that’s commonly listed as AED 20. Private clinics, of course, can charge more, because “convenience” is Dubai’s most reliable upsell. And yes, in practice it’s commonly treated as an annual admin rhythm tied to keeping vaccinations current.</p><p>Vaccinations are where the sensible part begins. If you ever plan to travel with your pet, MOCCAE rules are your anchor – rabies is mandatory, and there are core vaccine requirements for dogs and cats. The “pet passport” people mention in the UAE is usually not a single magic booklet – it’s a folder of proof: microchip number that matches everything, vaccination records, health certificates, and permits depending on the direction you’re travelling.</p><figure data-reveal-img><img src="../img/pets-in-dubai-a-very-organized-affair-1-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-1-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair-1.webp 1405w" sizes="(min-width: 64rem) 62rem, 100vw" width="1405" height="937" alt="Pets in Dubai: A Very Organized Affair, photo 1" loading="lazy" decoding="async"></figure><p>Then comes the honest Dubai pricing reality. Routine vet consults are frequently quoted in the AED 100–250 range, with vaccinations and add-ons varying by clinic and package. Procedures like neutering/spaying can jump quickly depending on size and clinic, and published clinic price lists show how wide that spread can be. Emergency care is where you learn two lessons at once: first, that after-hours surcharges exist; second, that you’ll pay them without negotiating because you love your animal more than your budget. If your pet needs narrow specialists – dermatology, orthopaedics, dentistry – the cost curve rises fast, mainly because Dubai is efficient and advanced about pet medicine, and that competence has a price tag.</p><p>Grooming here is mostly about weather adaptation. The combination of heat, dust, and indoor AC makes coat and skin care feel more like basic operations. Dubai grooming menus commonly start around the high hundreds for smaller, simpler jobs and climb with size, coat complexity, and whether you want the full spa performance. Published pricing lists and guides show basic-to-full grooming ranges that can span from the mid-hundreds into “this is a subscription now” territory.</p><figure data-reveal-img><img src="../img/pets-in-dubai-a-very-organized-affair-2-s.webp" srcset="../img/pets-in-dubai-a-very-organized-affair-2-s.webp 720w, ../img/pets-in-dubai-a-very-organized-affair-2.webp 1600w" sizes="(min-width: 64rem) 62rem, 100vw" width="1600" height="1068" alt="Pets in Dubai: A Very Organized Affair, photo 2" loading="lazy" decoding="async"></figure><p>Now, the part that surprises newcomers: pet-friendly Dubai is real, but it’s not universal. It’s a patchwork. Certain communities are more tolerant, and you’ll see familiar names repeated in pet-friendly area conversations, but the decisive rules are often at building level – weight limits, breed restrictions, lift etiquette, and whether security will suddenly become passionate about policy on a Tuesday evening. And outside your building, the city’s hidden rules are not that hidden – they’re simply strict. Dogs are generally not allowed in many public parks and beaches, and off-leash is essentially a no unless you’re inside a clearly designated, enclosed dog zone. That’s why Dubai dog parks matter so much: they’re the legal off-leash solution.</p><p>Travel is where pet ownership stops being emotional and becomes administrative. For bringing pets into the UAE, MOCCAE’s import-permit process and vaccination requirements are the starting point, and noncompliance can mean rejection at the owner’s expense. Flying out of Dubai adds an airline layer. Emirates’ own guidance makes it clear that pets can travel as excess baggage in the aircraft hold with size limits that trigger cargo handling, and it generally does not position pets as a standard in-cabin option beyond service animals. Etihad, on the other hand, explicitly allows small cats and dogs on flights to and from Abu Dhabi – with advance notice and document submission timelines – which is why some Dubai residents quietly become Abu Dhabi flyers when they want cabin travel for a small pet.</p><p>So yes, it costs real money to keep a pet in Dubai, and the biggest expense isn’t always the vet bill – it’s the ongoing cost of doing things properly. The upside is that once you learn the system, it becomes routine.</p></div>
+    <div class="art-end">
+      <a class="link" href="../stories.html?topic=the-uae-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> More in The UAE Style</a>
+      <button class="share" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+    </div>
   </div>
 </article>
-<section class="section section--mist">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title">Keep reading</h2><a class="more" href="../stories.html">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <ul class="grid"><li><article class="card">
-  <div class="card__media"><img src="../img/dewa-the-utility-that-built-modern-dubai-s.webp" srcset="../img/dewa-the-utility-that-built-modern-dubai-s.webp 720w, ../img/dewa-the-utility-that-built-modern-dubai.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dewa-the-utility-that-built-modern-dubai.html">DEWA: The Utility That Built Modern Dubai</a></h3>
-    <p class="card__text">The story of the organisation that keeps the lights on, the water flowing, and the city moving.</p>
-    <p class="card__meta">4 Aug 2026 · 3 min read</p>
+<a class="next" href="../stories/istanbul-where-empires-meet-the-sea.html" data-cursor="Next">
+  <div class="next__media" data-parallax><img src="../img/istanbul-where-empires-meet-the-sea-s.webp" srcset="../img/istanbul-where-empires-meet-the-sea-s.webp 720w, ../img/istanbul-where-empires-meet-the-sea.webp 1395w" sizes="100vw" width="1395" height="785" alt="" loading="lazy" decoding="async"></div>
+  <div class="next__body">
+    <span class="kicker">Next story · Travel</span>
+    <h2 class="next__title">Istanbul: Where Empires Meet the Sea</h2>
+    <span class="btn">Read next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp" srcset="../img/dubai-duty-free-tennis-championships-a-february-ritual-s.webp 720w, ../img/dubai-duty-free-tennis-championships-a-february-ritual.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/dubai-duty-free-tennis-championships-a-february-ritual.html">Dubai Duty Free Tennis Championships: A February Ritual</a></h3>
-    <p class="card__text">The annual event arrives with a rhythm of floodlit matches, unhurried hospitality, and the particular elegance that only tennis seems to sustain.</p>
-    <p class="card__meta">25 Feb 2026 · 3 min read</p>
-  </div>
-</article></li><li><article class="card">
-  <div class="card__media"><img src="../img/uae-souvenirs-that-arent-cliche-s.webp" srcset="../img/uae-souvenirs-that-arent-cliche-s.webp 720w, ../img/uae-souvenirs-that-arent-cliche.webp 1600w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 92vw" width="1600" height="901" alt="" loading="lazy" decoding="async"><span class="chip chip--solid" style="--h:160">The UAE Style</span></div>
-  <div class="card__body">
-    
-    <h3 class="card__title"><a href="../stories/uae-souvenirs-that-arent-cliche.html">UAE Souvenirs That Aren’t Cliché</a></h3>
-    <p class="card__text">Dubai is full of souvenirs that feel real, thoughtful, and very local – you just need to know where to look.</p>
-    <p class="card__meta">23 Dec 2025 · 3 min read</p>
-  </div>
-</article></li></ul>
-  </div>
-</section>
+</a>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="../index.html" aria-label="ALTĀR, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </a>
-        <p>The UAE lifestyle platform. Media and inspiration from the Emirates.</p>
+    <div class="footer__top">
+      <div class="signup" id="subscribe">
+        <h2>New stories, <em>first.</em></h2>
+        <p>Leave your email and we will tell you when new articles and magazine issues are out.</p>
+        <form data-form data-endpoint="" data-success="You are on the list. Thank you.">
+          <label class="sr-only" for="signup-email">Your email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </div>
-      <div><h2>Navigate</h2><ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../stories.html">Stories</a></li>
-        <li><a href="../locations.html">Locations</a></li>
-        <li><a href="../index.html#about">About ALTĀR</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul></div>
-      <div><h2>Topics</h2><ul><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
-      <div><h2>ALTĀR media group</h2><ul>
-        <li><a href="../index.html#about">ALTĀR MAG</a></li>
-        <li><a href="../index.html#about">ALTĀR TV</a></li>
-        <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
-      </ul></div>
+      <div class="footer__cols">
+        <div><h3>ALTĀR</h3><ul>
+          <li><a href="../stories.html">Stories</a></li>
+          <li><a href="../locations.html">Locations</a></li>
+          <li><a href="../index.html#tv">ALTĀR TV</a></li>
+          <li><a href="../index.html#magazine">ALTĀR MAG</a></li>
+          <li><a href="../index.html#partner">Partner with us</a></li>
+          <li><a href="https://www.instagram.com/altar.ae/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+        <div><h3>Worlds</h3><ul class="cols"><li><a href="../stories.html?topic=travel">Travel</a></li><li><a href="../stories.html?topic=art">Art</a></li><li><a href="../stories.html?topic=business">Business</a></li><li><a href="../stories.html?topic=food">Food</a></li><li><a href="../stories.html?topic=the-worlds-best">The World’s Best</a></li><li><a href="../stories.html?topic=the-uae-style">The UAE Style</a></li><li><a href="../stories.html?topic=celebration">Celebration</a></li><li><a href="../stories.html?topic=feels-like-home">Feels Like Home</a></li><li><a href="../stories.html?topic=culture-tradition">Culture &amp; Tradition</a></li><li><a href="../stories.html?topic=health">Health</a></li></ul></div>
+      </div>
     </div>
-    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>Made in the UAE</span></div>
+    <div class="footer__mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" fill="none"><path d="M133.038 44.0618H129.232V8.14746H146.814C154.319 8.14746 159.411 11.9533 159.411 18.5466C159.411 24.6038 154.962 28.356 148.315 28.5168V28.7848C150.674 29.4281 152.014 30.9826 153.247 33.0731L160.001 44.0618H155.605L149.227 33.6628C147.404 30.661 145.528 29.3745 140.757 29.3745H133.038V44.0618ZM133.038 11.6317V26.3191H146.761C152.443 26.3191 155.445 24.0677 155.445 18.9754C155.445 13.883 152.443 11.6317 146.761 11.6317H133.038Z" fill="currentColor"></path><path d="M114.014 2.78738H99.541V0H114.014V2.78738ZM92.0365 44.0621H87.8555L104.097 8.14774H109.404L125.7 44.0621H121.411L116.587 33.5022H96.8609L92.0365 44.0621ZM104.58 16.4563L98.4154 30.0716H115.032L108.814 16.4563L106.831 11.7928H106.51L104.58 16.4563Z" fill="currentColor"></path><path d="M80.5555 44.0618H76.7497V11.6317H61.9551V8.14746H95.2965V11.6317H80.5555V44.0618Z" fill="currentColor"></path><path d="M67.9057 44.0618H41.3184V8.14746H45.1242V40.5776H67.9057V44.0618Z" fill="currentColor"></path><path d="M4.18108 44.0618H0L16.2419 8.14746H21.5486L37.8441 44.0618H33.5558L28.7315 33.5019H9.0054L4.18108 44.0618ZM16.7243 16.456L10.5599 30.0713H27.177L20.959 16.456L18.9757 11.7925H18.654L16.7243 16.456Z" fill="currentColor"></path></svg> </div>
+    <div class="footer__base"><span>© 2026 ALTĀR. All rights reserved.</span><span>The UAE lifestyle platform</span></div>
   </div>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>
