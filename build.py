@@ -203,13 +203,26 @@ def build_home():
     else:
         media = f'<div class="hero__media">{img(hero_photo["cover"], R, "100vw", alt="Dubai skyline at night", eager=True)}</div>'
 
+    glow = '<div class="hero__glow" aria-hidden="true"><canvas width="48" height="27"></canvas></div>' if fd else ''
     hero = f'''
 <section class="hero" aria-label="Welcome">
   <div class="hero__stage">
-    <div class="hero__window">{media}<div class="hero__shade"></div></div>
+    <div class="hero__bill">
+      {glow}
+      <div class="hero__screen">
+        {media}
+        <div class="hero__led" aria-hidden="true"></div>
+        <div class="hero__gloss" aria-hidden="true"></div>
+        <div class="hero__glare" aria-hidden="true"></div>
+      </div>
+      <div class="hero__bezel" aria-hidden="true"></div>
+      <div class="hero__plate" aria-hidden="true">{LOGO}</div>
+    </div>
     <div class="hero__mark" aria-hidden="true">{LOGO}</div>
-    <p class="hero__intro">The UAE lifestyle platform</p>
-    <div class="hero__cue" aria-hidden="true">Scroll<i></i></div>
+    <div class="hero__lead">
+      <p class="hero__intro">The UAE lifestyle platform</p>
+      <div class="hero__cue" aria-hidden="true">Scroll<i></i></div>
+    </div>
     <div class="hero__end">
       <div class="wrap">
         <h1 class="hero__title" data-hero-title>The Emirates, <em>as we live them.</em></h1>
@@ -224,7 +237,7 @@ def build_home():
 
     ambient = '<div class="manifesto__bg" aria-hidden="true"><video src="media/ambient.mp4" autoplay muted loop playsinline></video></div>' if has('ambient.mp4') else '<div class="manifesto__glow" aria-hidden="true"></div>'
     manifesto = f'''
-<section class="manifesto" aria-labelledby="manifesto-title">
+<section class="manifesto slant" aria-labelledby="manifesto-title">
   {ambient}
   <div class="wrap">
     <span class="kicker" data-fade>About ALTĀR</span>
@@ -262,7 +275,7 @@ def build_home():
       <p class="story__text">{e(a['excerpt'])}</p>
     </article>'''
     edit_html = f'''
-<section class="edit" id="edit" aria-labelledby="edit-title">
+<section class="edit slant slant--rev" id="edit" aria-labelledby="edit-title">
   <div class="wrap">
     <div class="edit__head">
       <div><span class="kicker">Latest</span><h2 class="display" id="edit-title" data-lines style="margin-top:1.25rem">The <em>Edit</em></h2></div>
@@ -314,7 +327,7 @@ def build_home():
 
     lines = [ARTICLES[0]['title'].split(':')[0], 'Ras Al Khaimah', 'Kunafa: a sweet with memory', 'Inside Dubai Opera']
     mag_html = f'''
-<section class="mag" id="magazine" aria-labelledby="mag-title">
+<section class="mag slant" id="magazine" aria-labelledby="mag-title">
   <div class="wrap mag__grid">
     <div class="mag__stage"><div class="tilt"><div class="issue" aria-hidden="true">
       {img(find(MAG_PHOTO)['cover'], R, '(min-width: 60rem) 26rem, 78vw')}
@@ -367,7 +380,7 @@ def build_home():
 </section>'''
 
     partner_html = f'''
-<section class="partner" id="partner" aria-labelledby="partner-title">
+<section class="partner slant slant--rev" id="partner" aria-labelledby="partner-title">
   <div class="wrap partner__grid">
     <div>
       <span class="kicker">Partner with us</span>

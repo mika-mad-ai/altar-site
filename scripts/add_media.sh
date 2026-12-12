@@ -5,8 +5,7 @@
 #   scripts/add_media.sh tv      path/to/tv-reel.mp4
 #   scripts/add_media.sh ambient path/to/ambient.mp4
 #
-# hero:    split into frames for the scroll-driven opening (desktop 1920px, phones 1080px portrait).
-#          Without a portrait film, phones get a centre crop of the landscape one.
+# hero:    split into frames for the scroll-driven billboard (desktop 1280px at 24 fps, phones 960px at 12 fps).
 # tv:      H.264, no sound, 1920px, + poster image.
 # ambient: small, quiet loop behind the "About ALTĀR" text.
 # Needs ffmpeg and cwebp (brew install ffmpeg webp).
@@ -24,9 +23,10 @@ frames() { # $1 input  $2 ffmpeg filter  $3 output dir
 
 case "$kind" in
   hero)
-    frames "$src" "scale=1920:-2" media/hero/desktop
-    if [ -n "$src2" ]; then frames "$src2" "scale=1080:-2" media/hero/mobile
-    else frames "$src" "crop=ih*9/16:ih,scale=1080:-2" media/hero/mobile; fi
+    # landscape billboard film: full frame rate for desktop, lighter set for phones (same framing)
+    frames "$src" "scale=1280:-2" media/hero/desktop
+    if [ -n "$src2" ]; then frames "$src2" "scale=960:-2" media/hero/mobile
+    else frames "$src" "fps=12,scale=960:-2" media/hero/mobile; fi
     cp media/hero/desktop/0000.webp media/hero/poster.webp ;;
   tv)
     ffmpeg -loglevel error -y -i "$src" -an -vf "scale=1920:-2" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart media/tv.mp4

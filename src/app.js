@@ -96,6 +96,8 @@
     const dir = media.dataset.base + (small ? 'mobile/' : 'desktop/');
     const canvas = $('canvas', media);
     const ctx = canvas.getContext('2d', { alpha: false });
+    const glow = $('.hero__glow canvas');
+    const gctx = glow?.getContext('2d', { alpha: false });
     const frames = new Array(n);
     let want = 0, drawn = -1;
     const nearest = (i) => {
@@ -111,6 +113,7 @@
       const im = frames[k];
       if (canvas.width !== im.naturalWidth) { canvas.width = im.naturalWidth; canvas.height = im.naturalHeight; }
       ctx.drawImage(im, 0, 0);
+      gctx?.drawImage(im, 0, 0, glow.width, glow.height);
       drawn = k;
     };
     const load = (i) => new Promise((res) => {
@@ -126,50 +129,67 @@
     return { progress(p) { want = Math.round(p * (n - 1)); draw(); } };
   }
 
-  /* ---------------- Hero: an arch-shaped window opens onto the city as you scroll */
+  /* ---------------- Hero: an arch opens onto the city, the logo parts, then the picture settles
+     into a glass digital billboard that turns towards you while its film plays with the scroll */
   function hero() {
     const el = $('.hero');
     if (!el) return () => {};
     const media = $('.hero__media', el);
     const seq = media.dataset.framesD ? frameSequence(media) : null;
-    if (!motion) { seq?.progress(0.5); return () => {}; }
-    root.classList.add('cine');
-    const win = $('.hero__window', el);
+    if (!motion) { seq?.progress(1); return () => {}; }
+    const stage = $('.hero__stage', el);
+    const bill = $('.hero__bill', el);
     const mark = $('.hero__mark', el);
     const letters = $$('path', mark); // R, Ā, T, L, A
     const left = letters.slice(2), right = letters.slice(0, 2);
+    const glassy = $$('.hero__bezel, .hero__glow, .hero__gloss, .hero__plate', el);
+    G.set('.hero__end', { opacity: 1 });
     const mm = G.matchMedia();
     mm.add({ mobile: '(max-width: 47.99rem)', desktop: '(min-width: 48rem)' }, (ctx) => {
-      // the arch is driven through custom properties: GSAP tweens each value, CSS assembles the clip-path
-      const arch = ctx.conditions.mobile
-        ? { '--t': '24%', '--s': '15%', '--b': '17%', '--r': '36vw' }
-        : { '--t': '15%', '--s': '36%', '--b': '21%', '--r': '14vw' };
+      const m = ctx.conditions.mobile;
+      const w = innerWidth;
+      // px radii so GSAP interpolates one unit end to end
+      const arch = m ? { '--t': '24%', '--s': '15%', '--b': '17%', '--r': `${0.36 * w}px`, '--rb': '0px' }
+                     : { '--t': '15%', '--s': '36%', '--b': '21%', '--r': `${0.14 * w}px`, '--rb': '0px' };
+      const full = { '--t': '0%', '--s': '0%', '--b': '0%', '--r': '0px', '--rb': '0px' };
+      const board = m ? { '--t': '13%', '--s': '4%', '--b': '46%', '--r': '16px', '--rb': '16px' }
+                      : { '--t': '12%', '--s': '16%', '--b': '26%', '--r': '24px', '--rb': '24px' };
       const title = window.SplitText ? SplitText.create('[data-hero-title]', { type: 'lines', mask: 'lines' }).lines : ['[data-hero-title]'];
-      G.set(win, arch);
+      G.set(stage, arch);
       G.set(media, { scale: 1.3 });
-      const tl = G.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: el, start: 'top top', end: '+=230%', pin: true, scrub: 0.8,
-          onUpdate: (s) => seq?.progress(s.progress),
-        },
-      });
-      tl.to(win, { '--t': '0%', '--s': '0%', '--b': '0%', '--r': '0vw', duration: 1, ease: 'power2.inOut' }, 0)
-        .to(media, { scale: 1, duration: 1.25, ease: 'power1.out' }, 0)
+      G.set(glassy, { opacity: 0 });
+      G.set('.hero__led', { opacity: 0 });
+      const tl = G.timeline({ defaults: { ease: 'none' } });
+      tl
+        // 1 · the arch opens, the logo parts
+        .to(stage, { ...full, duration: 1, ease: 'power2.inOut' }, 0)
+        .to(media, { scale: 1, duration: 1.1, ease: 'power1.out' }, 0)
         .to(left, { x: -64, opacity: 0, duration: 0.75, stagger: 0.05, ease: 'power2.in' }, 0)
         .to(right, { x: 64, opacity: 0, duration: 0.75, stagger: 0.05, ease: 'power2.in' }, 0)
         .to(mark, { scale: 1.18, duration: 0.75 }, 0)
-        .to(['.hero__intro', '.hero__cue'], { opacity: 0, y: -24, duration: 0.25 }, 0)
-        .fromTo('.hero__shade', { opacity: 0.15 }, { opacity: 1, duration: 0.5 }, 0.6)
-        .from(title, { yPercent: 110, duration: 0.45, stagger: 0.06, ease: 'power3.out' }, 0.8)
-        .from('.hero__row', { opacity: 0, y: 32, duration: 0.35 }, 1)
-        .to({}, { duration: 0.3 });
-      return () => { G.set(win, { '--t': '0%', '--s': '0%', '--b': '0%', '--r': '0vw' }); G.set(media, { clearProps: 'all' }); };
+        .to('.hero__lead', { opacity: 0, y: -24, duration: 0.25 }, 0)
+        // 2 · the picture draws back into a billboard and tilts
+        .to(stage, { ...board, duration: 1.1, ease: 'power3.inOut' }, 1.15)
+        .fromTo(bill, { rotationX: 0, rotationY: 0, z: 0 }, { rotationX: m ? 9 : 7, rotationY: m ? -6 : -13, z: m ? -40 : -120, duration: 1.1, ease: 'power2.inOut' }, 1.15)
+        .to(glassy, { opacity: 1, duration: 0.6 }, 1.55)
+        .to('.hero__led', { opacity: 0.4, duration: 0.6 }, 1.55)
+        // 3 · it turns to face you; light slides across the glass
+        .to(bill, { rotationX: 0, rotationY: 0, z: 0, duration: 1.3, ease: 'power2.inOut' }, 2.25)
+        .fromTo('.hero__glare', { xPercent: -70 }, { xPercent: 70, duration: 1.6, ease: 'power1.inOut' }, 1.9)
+        .from(title, { yPercent: 110, duration: 0.5, stagger: 0.07, ease: 'power3.out' }, 2.45)
+        .from('.hero__row', { opacity: 0, y: 30, duration: 0.45 }, 2.7)
+        .to({}, { duration: 0.55 });
+      const T0 = 0.95, T1 = 3.4; // stretch of the timeline over which the film plays
+      ScrollTrigger.create({
+        trigger: el, start: 'top top', end: '+=430%', pin: true, scrub: 0.9, animation: tl,
+        onUpdate: () => seq?.progress(Math.min(1, Math.max(0, (tl.time() - T0) / (T1 - T0)))),
+      });
+      return () => { G.set(stage, { clearProps: '--t,--s,--b,--r,--rb' }); };
     });
     // played once the loader has gone
     return () => {
       G.from(mark, { yPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out' });
-      G.from(win, { opacity: 0, duration: 1.4, ease: 'power2.out' });
+      G.from('.hero__screen', { opacity: 0, duration: 1.4, ease: 'power2.out' });
       G.from(['.hero__intro', '.hero__cue'], { opacity: 0, y: 16, duration: 1.2, delay: 0.5, ease: 'expo.out' });
     };
   }
